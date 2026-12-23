@@ -648,7 +648,7 @@ function render(){
       <div class="acts">
         <a class="wa" href="${wa(r,msgAr(r))}" target="_blank" rel="noopener">واتساب</a>
         <a class="fr" href="${wa(r,msgFr(r))}" target="_blank" rel="noopener">FR</a>
-        <label class="chk"><input type="checkbox" ${done?'checked':''} data-n="${r.n}">صيفطت</label>
+        <label class="chk"><input type="checkbox" autocomplete="off" ${done?'checked':''} data-n="${r.n}">صيفطت</label>
       </div>
       <details><summary>شوف الرسالة</summary><div class="msg">${msgAr(r).replace(/</g,'&lt;')}</div></details>`;
     list.appendChild(c);
@@ -668,6 +668,14 @@ function counts(){
   document.getElementById('sent').textContent = sent.size + ' مصيفط';
   document.getElementById('bar').style.width = (sent.size/ROWS.length*100).toFixed(1)+'%';
 }
+window.addEventListener('pageshow', ()=>{
+  document.querySelectorAll('input[type=checkbox][data-n]').forEach(i=>{
+    const d = sent.has(+i.dataset.n);
+    i.checked = d;
+    i.closest('.card').classList.toggle('done', d);
+  });
+  counts();
+});
 render();
 </script>
 </body>
