@@ -6,60 +6,56 @@
 <meta name="theme-color" content="#0f5f52">
 <title>40 مقاولة — خدمة المحتوى</title>
 <style>
-:root{
-  --g:#0f5f52; --g2:#e8f1ef; --ink:#1c2430; --mut:#6b7785; --line:#dfe5e3; --bg:#f4f6f5; --card:#fff;
-}
+:root{--g:#0f5f52;--g2:#e8f1ef;--ink:#1c2430;--mut:#6b7785;--line:#dfe5e3;--bg:#f4f6f5;--card:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
   font-family:"Noto Sans Arabic","Noto Naskh Arabic",-apple-system,"Segoe UI",Tahoma,sans-serif;
   font-size:16px;line-height:1.55}
 body{padding-bottom:40px}
-header{position:sticky;top:0;z-index:10;background:var(--g);color:#fff;padding:12px 14px 10px;
-  box-shadow:0 2px 10px rgba(0,0,0,.12)}
+header{position:sticky;top:0;z-index:10;background:var(--g);color:#fff;padding:12px 14px 10px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
 header h1{font-size:17px;margin:0 0 8px;font-weight:700}
-.count{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin-bottom:7px}
+.count{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin-bottom:4px}
 .count b{font-size:19px}
+.split{font-size:12.5px;opacity:.92;margin-bottom:8px}
 .bar{height:6px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden}
 .bar i{display:block;height:100%;background:#ffd166;width:0;transition:width .25s}
-.hint{background:#fff8e6;border:1px solid #f0e0b0;color:#6a5314;font-size:13.5px;
-  margin:12px 12px 0;padding:9px 11px;border-radius:10px;line-height:1.5}
+.hint{background:#fff8e6;border:1px solid #f0e0b0;color:#6a5314;font-size:13.5px;margin:12px 12px 0;padding:9px 11px;border-radius:10px;line-height:1.5}
 .chips{display:flex;gap:7px;overflow-x:auto;padding:12px 12px 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
-  padding:6px 12px;border-radius:999px;font-size:13.5px;font-family:inherit}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:999px;font-size:13.5px;font-family:inherit}
 .chip.on{background:var(--g);border-color:var(--g);color:#fff}
 main{padding:8px 12px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px 12px;
-  margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px 12px;margin-bottom:10px}
 .card.done{opacity:.55}
 .card.done .nm{text-decoration:line-through}
 .top{display:flex;align-items:flex-start;gap:8px}
 .num{flex:0 0 auto;background:var(--g2);color:var(--g);font-size:12px;font-weight:700;border-radius:7px;padding:1px 7px;margin-top:3px;min-width:24px;text-align:center}
 .nm{font-weight:700;font-size:16px;flex:1;line-height:1.35}
 .badge{font-size:11.5px;padding:2px 7px;border-radius:999px;white-space:nowrap;margin-top:2px}
-.badge.mob{background:#e6f4ea;color:#1c6b3a}
-.badge.land{background:#f0f0f0;color:#666}
+.badge.b-wa{background:#e6f4ea;color:#1c6b3a}
+.badge.b-call{background:#eef0ef;color:#5a6663}
 .meta{color:var(--mut);font-size:13.5px;margin:3px 0 8px}
-.ph{display:flex;align-items:center;gap:10px;margin-bottom:9px}
-.ph a{color:var(--g);font-weight:700;font-size:16px;text-decoration:none;direction:ltr;
-  font-family:-apple-system,"Segoe UI",Tahoma,sans-serif;letter-spacing:.3px}
+.ph{display:flex;align-items:center;gap:9px;margin-bottom:9px;flex-wrap:wrap}
+.ph a{color:var(--g);font-weight:700;font-size:16px;text-decoration:none;direction:ltr;font-family:-apple-system,"Segoe UI",Tahoma,sans-serif;letter-spacing:.3px}
+.ph .alt{font-size:12.5px;color:var(--mut)}
+.ph .alt bdi{unicode-bidi:isolate;direction:ltr;font-family:-apple-system,"Segoe UI",Tahoma,sans-serif}
 .ph .conf{font-size:11.5px;color:var(--mut)}
 .ph .maps{margin-right:auto;font-size:12.5px;color:var(--mut);text-decoration:none;border-bottom:1px dotted #b9c3c0}
-.acts{display:flex;gap:8px;align-items:center}
-.wa,.fr{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;
-  padding:11px 8px;font-size:15px;font-weight:700;text-decoration:none;font-family:inherit;border:0}
-.wa{background:#25d366;color:#08331c}
-.fr{background:#eef2f1;color:#2a3a37;flex:0 0 62px;font-size:13.5px}
-.chk{flex:0 0 auto;display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--mut);
-  border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fafbfa}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wa,.fr,.call{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;padding:11px 8px;font-size:15px;font-weight:700;text-decoration:none;font-family:inherit;border:0}
+.wa{flex:1 1 130px;background:#25d366;color:#08331c}
+.call{background:var(--g);color:#fff}
+.acts .call.primary{flex:1 1 130px;font-size:16px}
+.acts .call.mini{flex:0 0 74px;font-size:13.5px;background:#eef2f1;color:#2a3a37}
+.fr{flex:0 0 58px;background:#eef2f1;color:#2a3a37;font-size:13.5px}
+.chk{flex:0 0 auto;display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fafbfa}
 .chk input{width:19px;height:19px;accent-color:var(--g);margin:0}
 details{margin-top:9px}
 summary{font-size:13px;color:var(--mut);cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::before{content:"▾ ";}
-details[open] summary::before{content:"▴ ";}
-.msg{white-space:pre-wrap;background:#f7f9f8;border:1px solid var(--line);border-radius:10px;
-  padding:9px 10px;font-size:13.5px;margin-top:7px;color:#2c3a37}
+summary::before{content:"▾ "}
+details[open] summary::before{content:"▴ "}
+.msg{white-space:pre-wrap;background:#f7f9f8;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:13.5px;margin-top:7px;color:#2c3a37}
 .empty{text-align:center;color:var(--mut);font-size:14px;padding:30px 0}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:14px 16px 0}
 @media (min-width:620px){
@@ -73,10 +69,11 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:14px 16px 0}
 <header>
   <h1>40 مقاولة — خدمة المحتوى</h1>
   <div class="count"><span>باقي <b id="left">0</b> من <span id="tot">0</span></span><span id="sent">0 مصيفط</span></div>
+  <div class="split"><span id="waN">19</span> عندهم واتساب · <span id="callN">21</span> اتصال فقط</div>
   <div class="bar"><i id="bar"></i></div>
 </header>
 
-<div class="hint">الرسالة مكتوبة و جاهزة فزر واتساب — كدوس غير «صيفط». ملف العرض (PDF) كيتصيفط غير من بعد ما يجاوبوك. الأرقام اللي مكتوب عليها «ثابت» غالبا ما عندهمش واتساب: عيّط عليهم.</div>
+<div class="hint">فزر واتساب الرسالة مكتوبة و جاهزة — كدوس غير «صيفط». الأرقام اللي مكتوب عليها «اتصال فقط» ما عندهمش واتساب: عيّط عليهم. ملف العرض (PDF) كيتصيفط غير من بعد ما يجاوبوك.</div>
 
 <div class="chips" id="chips"></div>
 <main id="list"></main>
@@ -95,7 +92,9 @@ const ROWS = [
 "digits": "212666606716",
 "conf": "عالية (Maps + دليل)",
 "maps": "https://www.google.com/maps/search/?api=1&query=Chez+Asmae+-+Salon+de+beaut%C3%A9&query_place_id=ChIJq0RaX0fNpw0RrkE4XKpXe_E",
-"own": ""
+"own": "",
+"mobile_verified": true,
+"landline": null
 },
 {
 "n": 2,
@@ -104,11 +103,13 @@ const ROWS = [
 "cat": "صالون حلاقة/تجميل",
 "area": "حي المستشفيات",
 "addr": "Quartier des Hôpitaux, Rue Zahraoui Abou Kacem Immeuble 159, Casablanca 20250",
-"phone": "+212 5 22 86 55 56",
-"digits": "212522865556",
+"phone": "+212 6 10 35 26 67",
+"digits": "212610352667",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=L%E2%80%99ambassade+-+Salon+de+coiffure+et+esth%C3%A9tique+%C3%A0+Casablanca&query_place_id=ChIJYddHbfjTpw0RmskS_PQCI4Y",
-"own": "salonlambassade.ma"
+"own": "salonlambassade.ma",
+"landline": "+212 5 22 86 55 56",
+"mobile_verified": true
 },
 {
 "n": 3,
@@ -121,7 +122,9 @@ const ROWS = [
 "digits": "212696762260",
 "conf": "عالية (Maps + دليل)",
 "maps": "https://www.google.com/maps/search/?api=1&query=Siham+Acad%C3%A9mie+Esth%C3%A9tique&query_place_id=ChIJWVNJKQDNpw0Rpc0aB1BbRsI",
-"own": ""
+"own": "",
+"mobile_verified": true,
+"landline": null
 },
 {
 "n": 4,
@@ -134,7 +137,9 @@ const ROWS = [
 "digits": "212702776767",
 "conf": "عالية (Maps + دليل)",
 "maps": "https://www.google.com/maps/search/?api=1&query=Inaya+glow+beauty+salon&query_place_id=ChIJjTAf2wYtpg0R0QTdzbotpvc",
-"own": ""
+"own": "",
+"mobile_verified": true,
+"landline": null
 },
 {
 "n": 5,
@@ -147,7 +152,9 @@ const ROWS = [
 "digits": "212522628294",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=Monalisa+Beaut%C3%A9-Ibn+Tachafine&query_place_id=ChIJ8St6ET3Npw0RG8rVpy-rESI",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 },
 {
 "n": 6,
@@ -160,7 +167,9 @@ const ROWS = [
 "digits": "212522491718",
 "conf": "ضعيفة",
 "maps": "https://www.google.com/maps/search/?api=1&query=Solam+Beauty&query_place_id=ChIJw3lVXXLTpw0R6C8y7oKneW0",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 },
 {
 "n": 7,
@@ -173,7 +182,9 @@ const ROWS = [
 "digits": "212522397667",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=KHMISSA+-+Salon+de+Coiffure+%26+Beaut%C3%A9+Casablanca&query_place_id=ChIJjXj6-NDSpw0RaVA7ACBkfYs",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 },
 {
 "n": 8,
@@ -186,7 +197,9 @@ const ROWS = [
 "digits": "212521409409",
 "conf": "ضعيفة",
 "maps": "https://www.google.com/maps/search/?api=1&query=Cabinet+Elegance+dentaire+-+Dr.+Rania+Achibane&query_place_id=ChIJf8BvZ4bNpw0RIophN3T4CdY",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 },
 {
 "n": 9,
@@ -195,11 +208,13 @@ const ROWS = [
 "cat": "عيادة أسنان",
 "area": "مرس السلطان",
 "addr": "200 Bd de Beni M'guild, Casablanca 20250 (Mers Sultan)",
-"phone": "+212 5 29 70 64 12",
-"digits": "212529706412",
+"phone": "+212 6 00 12 12 80",
+"digits": "212600121280",
 "conf": "عالية (Maps + دليل)",
 "maps": "https://www.google.com/maps/search/?api=1&query=Centre+Dentaire+La+Nation+%7C+Dr+Chouaib+Benhamza+%7C+Dentiste+Mers+Sultan+Casablanca&query_place_id=ChIJucC3UwDNpw0RMLnZYHEK8Qg",
-"own": "centredentairelanation.ma"
+"own": "centredentairelanation.ma",
+"landline": "+212 5 29 70 64 12",
+"mobile_verified": true
 },
 {
 "n": 10,
@@ -212,7 +227,9 @@ const ROWS = [
 "digits": "212522996494",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=Centre+Dentaire+Jerrada+%7C+Dr+ABASSI+Omar&query_place_id=ChIJ47kzrYbTpw0RDzAnQcjPl4A",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 },
 {
 "n": 11,
@@ -225,7 +242,9 @@ const ROWS = [
 "digits": "212522280028",
 "conf": "ضعيفة",
 "maps": "https://www.google.com/maps/search/?api=1&query=Centre+Dentaire+Family+Smile+-+Dr+Oussama+El+Kacemi&query_place_id=ChIJOyNvRHTNpw0RbcmzPTxouoQ",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 },
 {
 "n": 12,
@@ -238,7 +257,9 @@ const ROWS = [
 "digits": "212520918448",
 "conf": "ضعيفة",
 "maps": "https://www.google.com/maps/search/?api=1&query=Dentiste+Casablanca+%7C+Kazbannou+Dental+Center&query_place_id=ChIJ4chsK3rNpw0RoFY7oFw0ozA",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 },
 {
 "n": 13,
@@ -251,7 +272,9 @@ const ROWS = [
 "digits": "212522280900",
 "conf": "متوسطة",
 "maps": "https://www.google.com/maps/search/?api=1&query=Cabinet+Dentaire+Dr+Badre+Berrada&query_place_id=ChIJDy3lv07Npw0RMGfs4PdXzxY",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 },
 {
 "n": 14,
@@ -264,7 +287,9 @@ const ROWS = [
 "digits": "212522990606",
 "conf": "ضعيفة",
 "maps": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+Winos+%26+Restaurant&query_place_id=ChIJ1XvnFADTpw0R6tksscA1S94",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 },
 {
 "n": 15,
@@ -277,7 +302,9 @@ const ROWS = [
 "digits": "212522467800",
 "conf": "متوسطة",
 "maps": "https://www.google.com/maps/search/?api=1&query=Le+Doge+Caf%C3%A9&query_place_id=ChIJm2Hx9NbTpw0RcivFx1DiyY0",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 },
 {
 "n": 16,
@@ -290,7 +317,9 @@ const ROWS = [
 "digits": "212521053331",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+Les+Bordelaises&query_place_id=ChIJ-QNQLADTpw0RgjMRhyX3qIU",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 },
 {
 "n": 17,
@@ -303,7 +332,9 @@ const ROWS = [
 "digits": "212520585050",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=LA+FABBRICA+Caf%C3%A9+Restaurant+%26+P%C3%A2tisserie&query_place_id=ChIJRX8mk-fTpw0RvBPU-31PQw0",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 },
 {
 "n": 18,
@@ -316,7 +347,9 @@ const ROWS = [
 "digits": "212520333369",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=Larsons+Caf%C3%A9+Bistrot+Gourmand&query_place_id=ChIJSdulv1zTpw0RYpkABuGlGu0",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 },
 {
 "n": 19,
@@ -329,7 +362,9 @@ const ROWS = [
 "digits": "212520636046",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=Belati+Brunch+%26+Coffee&query_place_id=ChIJq79b4sbTpw0RYcmqf3yfjMA",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 },
 {
 "n": 20,
@@ -342,7 +377,9 @@ const ROWS = [
 "digits": "212520359871",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=Papers+Club+Casablanca&query_place_id=ChIJsfZWXZTTpw0RcuVkRG1N2eI",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 },
 {
 "n": 21,
@@ -355,7 +392,9 @@ const ROWS = [
 "digits": "212660354954",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=THE+GYM+FACTORY&query_place_id=ChIJO32MRQDTpw0R74is3rpkpz0",
-"own": ""
+"own": "",
+"mobile_verified": true,
+"landline": null
 },
 {
 "n": 22,
@@ -368,7 +407,9 @@ const ROWS = [
 "digits": "212693727999",
 "conf": "متوسطة",
 "maps": "https://www.google.com/maps/search/?api=1&query=BODY+MASTER+GYM+CASA&query_place_id=ChIJa-2qplDNpw0R1RuDLwuIoV8",
-"own": ""
+"own": "",
+"mobile_verified": true,
+"landline": null
 },
 {
 "n": 23,
@@ -381,7 +422,9 @@ const ROWS = [
 "digits": "212670731612",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=ZS+GYM&query_place_id=ChIJVZjRUR7Npw0ReUaLQgI1c38",
-"own": ""
+"own": "",
+"mobile_verified": true,
+"landline": null
 },
 {
 "n": 24,
@@ -394,7 +437,9 @@ const ROWS = [
 "digits": "212522838030",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=Mega+Form&query_place_id=ChIJTxlHHefNpw0Rva_IZ5Wyc2w",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 },
 {
 "n": 25,
@@ -407,7 +452,9 @@ const ROWS = [
 "digits": "212661352772",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=CLUB+RIM+2+MARS&query_place_id=ChIJ9TZbKI7Tpw0RYOiXJ2eTWn4",
-"own": ""
+"own": "",
+"mobile_verified": true,
+"landline": null
 },
 {
 "n": 26,
@@ -420,7 +467,9 @@ const ROWS = [
 "digits": "212520024735",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=Auto+Ecole+Choukri&query_place_id=ChIJuSyz1gLNpw0RYo7VntG0ffg",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 },
 {
 "n": 27,
@@ -433,7 +482,9 @@ const ROWS = [
 "digits": "212604765522",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=AUTO+%C3%89COLE+SMIHA&query_place_id=ChIJfQFeGirNpw0Recq0P5wErsg",
-"own": ""
+"own": "",
+"mobile_verified": true,
+"landline": null
 },
 {
 "n": 28,
@@ -446,7 +497,9 @@ const ROWS = [
 "digits": "212661813559",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=Auto+Ecole+Bahri+Achraf&query_place_id=ChIJBelz6XAzpg0RlItAx1p4Suw",
-"own": ""
+"own": "",
+"mobile_verified": true,
+"landline": null
 },
 {
 "n": 29,
@@ -459,7 +512,9 @@ const ROWS = [
 "digits": "212661316066",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=Auto+Ecole+Belvedere+Kiram&query_place_id=ChIJPViGf3DNpw0RWwTKNDCVUCU",
-"own": ""
+"own": "",
+"mobile_verified": true,
+"landline": null
 },
 {
 "n": 30,
@@ -472,7 +527,9 @@ const ROWS = [
 "digits": "212649959911",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=Auto+Ecole+Joud&query_place_id=ChIJLcjM8hUzpg0RGCtVWAN_9xw",
-"own": ""
+"own": "",
+"mobile_verified": true,
+"landline": null
 },
 {
 "n": 31,
@@ -485,7 +542,9 @@ const ROWS = [
 "digits": "212661200780",
 "conf": "ضعيفة",
 "maps": "https://www.google.com/maps/search/?api=1&query=Alamal+Immobilier&query_place_id=ChIJ98DF3PDSpw0RV7qDOJV5o-8",
-"own": "alamal-immobilier.ma"
+"own": "alamal-immobilier.ma",
+"mobile_verified": true,
+"landline": null
 },
 {
 "n": 32,
@@ -498,7 +557,9 @@ const ROWS = [
 "digits": "212679469182",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=L%27Expert+Immobilier+Casablanca&query_place_id=ChIJJWbIm-7Spw0RJSCQpQcaT2Q",
-"own": "lexpertimmobilier.com"
+"own": "lexpertimmobilier.com",
+"mobile_verified": true,
+"landline": null
 },
 {
 "n": 33,
@@ -511,7 +572,9 @@ const ROWS = [
 "digits": "212672961922",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=Id%C3%A9al+Logement&query_place_id=ChIJ_5PfLK_Tpw0RH8gJSLRvJVo",
-"own": "ideallogement.wordpress.com"
+"own": "ideallogement.wordpress.com",
+"mobile_verified": true,
+"landline": null
 },
 {
 "n": 34,
@@ -524,7 +587,9 @@ const ROWS = [
 "digits": "212644356016",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=Mr+L%27immobilier+Agency+%7C+Agence+immobili%C3%A8re+%C3%A0+Casablanca+%7C+Real+Estate+Agency+In+Casablanca&query_place_id=ChIJUcy6iFnTpw0RKc05GNDwEPU",
-"own": "mrlimmobilier.com"
+"own": "mrlimmobilier.com",
+"mobile_verified": true,
+"landline": null
 },
 {
 "n": 35,
@@ -537,7 +602,9 @@ const ROWS = [
 "digits": "212522992989",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=8th+Avenue+-+Agence+Immobili%C3%A8re&query_place_id=ChIJcR0ba7zSpw0RyNqsm57kUDU",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 },
 {
 "n": 36,
@@ -550,7 +617,9 @@ const ROWS = [
 "digits": "212661177565",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=Garage+mecanique+Genral+MAAZANI&query_place_id=ChIJme1KT0bNpw0RzKrpn1fLbVc",
-"own": ""
+"own": "",
+"mobile_verified": true,
+"landline": null
 },
 {
 "n": 37,
@@ -559,11 +628,13 @@ const ROWS = [
 "cat": "ميكانيك سيارات",
 "area": "شارع المحطة — CCR",
 "addr": "CCR 36, Bd de la Gare, Casablanca 20250",
-"phone": "+212 5 22 34 20 20",
-"digits": "212522342020",
+"phone": "+212 6 61 25 23 55",
+"digits": "212661252355",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=City+Car+Repair+CCR+Auto&query_place_id=ChIJ9Q0fm33Mpw0RVWbaltl-fdQ",
-"own": "ccrauto.ma"
+"own": "ccrauto.ma",
+"landline": "+212 5 22 34 20 20",
+"mobile_verified": true
 },
 {
 "n": 38,
@@ -576,7 +647,9 @@ const ROWS = [
 "digits": "212520019965",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=GARAGE+PLUS&query_place_id=ChIJ9y8h5_jNpw0RbsFuZGOkVTo",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 },
 {
 "n": 39,
@@ -589,7 +662,9 @@ const ROWS = [
 "digits": "212522267430",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=Mondial+Auto+Garage&query_place_id=ChIJFbc895jSpw0R9SM3tZSiQjo",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 },
 {
 "n": 40,
@@ -602,7 +677,9 @@ const ROWS = [
 "digits": "212522277132",
 "conf": "عالية",
 "maps": "https://www.google.com/maps/search/?api=1&query=Garage+Le+Havre&query_place_id=ChIJy1AYtZrSpw0Rb9q86YB_ldQ",
-"own": ""
+"own": "",
+"mobile_verified": false,
+"landline": null
 }
 ];
 const KEY = 'casa_sent_v1';
@@ -617,6 +694,7 @@ let filter = 'all';
 const msgAr = r => TPL_AR.replace('{NAME}', r.short);
 const msgFr = r => TPL_FR.replace('{NAME}', r.short);
 const wa = (r,t) => 'https://wa.me/' + r.digits + '?text=' + encodeURIComponent(t);
+const tel = p => 'tel:' + p.replace(/\s/g,'');
 
 const cats = ['all', ...new Set(ROWS.map(r=>r.cat))];
 const chips = document.getElementById('chips');
@@ -628,6 +706,15 @@ cats.forEach(c=>{
   chips.appendChild(b);
 });
 
+function cardActions(r){
+  if(r.mobile_verified){
+    return `<a class="wa" href="${wa(r,msgAr(r))}" target="_blank" rel="noopener">واتساب</a>
+      <a class="fr" href="${wa(r,msgFr(r))}" target="_blank" rel="noopener">FR</a>
+      <a class="call mini" href="${tel(r.phone)}">اتصل</a>`;
+  }
+  return `<a class="call primary" href="${tel(r.phone)}">اتصل</a>`;
+}
+
 function render(){
   const list=document.getElementById('list');
   list.innerHTML='';
@@ -637,25 +724,24 @@ function render(){
     const done = sent.has(r.n);
     const c=document.createElement('div');
     c.className='card'+(done?' done':'');
-    const isMob = '67'.includes(r.digits[3]);
     c.innerHTML = `
       <div class="top">
         <span class="num">${r.n}</span>
         <div class="nm">${r.short}</div>
-        <span class="badge ${isMob?'mob':'land'}">${isMob?'موبايل':'ثابت'}</span>
+        <span class="badge ${r.mobile_verified?'b-wa':'b-call'}">${r.mobile_verified?'واتساب':'اتصال فقط'}</span>
       </div>
       <div class="meta">${r.cat} · ${r.area}</div>
       <div class="ph">
-        <a href="tel:${r.phone.replace(/\s/g,'')}">${r.phone}</a>
+        <a href="${tel(r.phone)}">${r.phone}</a>
+        ${r.landline?`<span class="alt">ثابت: <bdi>${r.landline}</bdi></span>`:''}
         <span class="conf">${r.conf}</span>
         <a class="maps" href="${r.maps}" target="_blank" rel="noopener">Maps</a>
       </div>
       <div class="acts">
-        <a class="wa" href="${wa(r,msgAr(r))}" target="_blank" rel="noopener">واتساب</a>
-        <a class="fr" href="${wa(r,msgFr(r))}" target="_blank" rel="noopener">FR</a>
+        ${cardActions(r)}
         <label class="chk"><input type="checkbox" autocomplete="off" ${done?'checked':''} data-n="${r.n}">صيفطت</label>
       </div>
-      <details><summary>شوف الرسالة</summary><div class="msg">${msgAr(r).replace(/</g,'&lt;')}</div></details>`;
+      ${r.mobile_verified?`<details><summary>شوف الرسالة</summary><div class="msg">${msgAr(r).replace(/</g,'&lt;')}</div></details>`:''}`;
     list.appendChild(c);
   });
   list.querySelectorAll('input[type=checkbox]').forEach(inp=>{
