@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5f52">
+<title>40 مقاولة — خدمة المحتوى</title>
+<style>
+:root{
+  --g:#0f5f52; --g2:#e8f1ef; --ink:#1c2430; --mut:#6b7785; --line:#dfe5e3; --bg:#f4f6f5; --card:#fff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans Arabic","Noto Naskh Arabic",-apple-system,"Segoe UI",Tahoma,sans-serif;
+  font-size:16px;line-height:1.55}
+body{padding-bottom:40px}
+header{position:sticky;top:0;z-index:10;background:var(--g);color:#fff;padding:12px 14px 10px;
+  box-shadow:0 2px 10px rgba(0,0,0,.12)}
+header h1{font-size:17px;margin:0 0 8px;font-weight:700}
+.count{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin-bottom:7px}
+.count b{font-size:19px}
+.bar{height:6px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden}
+.bar i{display:block;height:100%;background:#ffd166;width:0;transition:width .25s}
+.hint{background:#fff8e6;border:1px solid #f0e0b0;color:#6a5314;font-size:13.5px;
+  margin:12px 12px 0;padding:9px 11px;border-radius:10px;line-height:1.5}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:12px 12px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:6px 12px;border-radius:999px;font-size:13.5px;font-family:inherit}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+main{padding:8px 12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px 12px;
+  margin-bottom:10px}
+.card.done{opacity:.55}
+.card.done .nm{text-decoration:line-through}
+.top{display:flex;align-items:flex-start;gap:8px}
+.num{flex:0 0 auto;background:var(--g2);color:var(--g);font-size:12px;font-weight:700;border-radius:7px;padding:1px 7px;margin-top:3px;min-width:24px;text-align:center}
+.nm{font-weight:700;font-size:16px;flex:1;line-height:1.35}
+.badge{font-size:11.5px;padding:2px 7px;border-radius:999px;white-space:nowrap;margin-top:2px}
+.badge.mob{background:#e6f4ea;color:#1c6b3a}
+.badge.land{background:#f0f0f0;color:#666}
+.meta{color:var(--mut);font-size:13.5px;margin:3px 0 8px}
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.ph a{color:var(--g);font-weight:700;font-size:16px;text-decoration:none;direction:ltr;
+  font-family:-apple-system,"Segoe UI",Tahoma,sans-serif;letter-spacing:.3px}
+.ph .conf{font-size:11.5px;color:var(--mut)}
+.ph .maps{margin-right:auto;font-size:12.5px;color:var(--mut);text-decoration:none;border-bottom:1px dotted #b9c3c0}
+.acts{display:flex;gap:8px;align-items:center}
+.wa,.fr{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;
+  padding:11px 8px;font-size:15px;font-weight:700;text-decoration:none;font-family:inherit;border:0}
+.wa{background:#25d366;color:#08331c}
+.fr{background:#eef2f1;color:#2a3a37;flex:0 0 62px;font-size:13.5px}
+.chk{flex:0 0 auto;display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--mut);
+  border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fafbfa}
+.chk input{width:19px;height:19px;accent-color:var(--g);margin:0}
+details{margin-top:9px}
+summary{font-size:13px;color:var(--mut);cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▾ ";}
+details[open] summary::before{content:"▴ ";}
+.msg{white-space:pre-wrap;background:#f7f9f8;border:1px solid var(--line);border-radius:10px;
+  padding:9px 10px;font-size:13.5px;margin-top:7px;color:#2c3a37}
+.empty{text-align:center;color:var(--mut);font-size:14px;padding:30px 0}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:14px 16px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>40 مقاولة — خدمة المحتوى</h1>
+  <div class="count"><span>باقي <b id="left">0</b> من <span id="tot">0</span></span><span id="sent">0 مصيفط</span></div>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+
+<div class="hint">الرسالة مكتوبة و جاهزة فزر واتساب — كدوس غير «صيفط». ملف العرض (PDF) كيتصيفط غير من بعد ما يجاوبوك. الأرقام اللي مكتوب عليها «ثابت» غالبا ما عندهمش واتساب: عيّط عليهم.</div>
+
+<div class="chips" id="chips"></div>
+<main id="list"></main>
+<footer>هاد الصفحة خاصة بيك — العلامات كتتسجل فهاد التيليفون.</footer>
+
+<script>
+const ROWS = [
+{
+"n": 1,
+"name": "Chez Asmae - Salon de beauté",
+"short": "Chez Asmae",
+"cat": "صالون حلاقة/تجميل",
+"area": "شارع محمد الخامس",
+"addr": "en face de, Boulevard Mohamed V, Casablanca 20250",
+"phone": "+212 6 66 60 67 16",
+"digits": "212666606716",
+"conf": "عالية (Maps + دليل)",
+"maps": "https://www.google.com/maps/search/?api=1&query=Chez+Asmae+-+Salon+de+beaut%C3%A9&query_place_id=ChIJq0RaX0fNpw0RrkE4XKpXe_E",
+"own": ""
+},
+{
+"n": 2,
+"name": "L’ambassade - Salon de coiffure et esthétique",
+"short": "L'ambassade",
+"cat": "صالون حلاقة/تجميل",
+"area": "حي المستشفيات",
+"addr": "Quartier des Hôpitaux, Rue Zahraoui Abou Kacem Immeuble 159, Casablanca 20250",
+"phone": "+212 5 22 86 55 56",
+"digits": "212522865556",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=L%E2%80%99ambassade+-+Salon+de+coiffure+et+esth%C3%A9tique+%C3%A0+Casablanca&query_place_id=ChIJYddHbfjTpw0RmskS_PQCI4Y",
+"own": "salonlambassade.ma"
+},
+{
+"n": 3,
+"name": "Siham Académie Esthétique",
+"short": "Siham Académie Esthétique",
+"cat": "صالون حلاقة/تجميل",
+"area": "درب كبير",
+"addr": "Bd La Croix, Derb Kabir, Casablanca 20000",
+"phone": "+212 6 96 76 22 60",
+"digits": "212696762260",
+"conf": "عالية (Maps + دليل)",
+"maps": "https://www.google.com/maps/search/?api=1&query=Siham+Acad%C3%A9mie+Esth%C3%A9tique&query_place_id=ChIJWVNJKQDNpw0Rpc0aB1BbRsI",
+"own": ""
+},
+{
+"n": 4,
+"name": "Inaya glow beauty salon",
+"short": "Inaya Glow",
+"cat": "صالون حلاقة/تجميل",
+"area": "زنقة الواكيلي 20290",
+"addr": "84 Rue de l'Adjudant Elouakili Med, Dar-el-Beida 20290",
+"phone": "+212 7 02 77 67 67",
+"digits": "212702776767",
+"conf": "عالية (Maps + دليل)",
+"maps": "https://www.google.com/maps/search/?api=1&query=Inaya+glow+beauty+salon&query_place_id=ChIJjTAf2wYtpg0R0QTdzbotpvc",
+"own": ""
+},
+{
+"n": 5,
+"name": "Monalisa Beauté - Ibn Tachafine",
+"short": "Monalisa Beauté",
+"cat": "صالون حلاقة/تجميل",
+"area": "شارع ابن تاشفين",
+"addr": "N°1 Résidence Essalam, Bd Ibn Tachfine, Casablanca 20250",
+"phone": "+212 5 22 62 82 94",
+"digits": "212522628294",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=Monalisa+Beaut%C3%A9-Ibn+Tachafine&query_place_id=ChIJ8St6ET3Npw0RG8rVpy-rESI",
+"own": ""
+},
+{
+"n": 6,
+"name": "Solam Beauty",
+"short": "Solam Beauty",
+"cat": "صالون حلاقة/تجميل",
+"area": "زنقة بيت لحم",
+"addr": "29 Rue de Bethléem, Casablanca 20340",
+"phone": "+212 5 22 49 17 18",
+"digits": "212522491718",
+"conf": "ضعيفة",
+"maps": "https://www.google.com/maps/search/?api=1&query=Solam+Beauty&query_place_id=ChIJw3lVXXLTpw0R6C8y7oKneW0",
+"own": ""
+},
+{
+"n": 7,
+"name": "KHMISSA - Salon de Coiffure & Beauté",
+"short": "KHMISSA",
+"cat": "صالون حلاقة/تجميل",
+"area": "زنقة الميموزا",
+"addr": "Rue Mimosas, Casablanca 20250",
+"phone": "+212 5 22 39 76 67",
+"digits": "212522397667",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=KHMISSA+-+Salon+de+Coiffure+%26+Beaut%C3%A9+Casablanca&query_place_id=ChIJjXj6-NDSpw0RaVA7ACBkfYs",
+"own": ""
+},
+{
+"n": 8,
+"name": "Cabinet Elegance dentaire - Dr. Rania Achibane",
+"short": "Cabinet Elegance Dentaire",
+"cat": "عيادة أسنان",
+"area": "شارع الحسن الأول 20320",
+"addr": "Résidence Diar el Mesk, 6 Bd Al Hassan Al Alaoui, Casablanca 20320",
+"phone": "+212 5 21 40 94 09",
+"digits": "212521409409",
+"conf": "ضعيفة",
+"maps": "https://www.google.com/maps/search/?api=1&query=Cabinet+Elegance+dentaire+-+Dr.+Rania+Achibane&query_place_id=ChIJf8BvZ4bNpw0RIophN3T4CdY",
+"own": ""
+},
+{
+"n": 9,
+"name": "Centre Dentaire La Nation - Dr Chouaib Benhamza",
+"short": "Centre Dentaire La Nation",
+"cat": "عيادة أسنان",
+"area": "مرس السلطان",
+"addr": "200 Bd de Beni M'guild, Casablanca 20250 (Mers Sultan)",
+"phone": "+212 5 29 70 64 12",
+"digits": "212529706412",
+"conf": "عالية (Maps + دليل)",
+"maps": "https://www.google.com/maps/search/?api=1&query=Centre+Dentaire+La+Nation+%7C+Dr+Chouaib+Benhamza+%7C+Dentiste+Mers+Sultan+Casablanca&query_place_id=ChIJucC3UwDNpw0RMLnZYHEK8Qg",
+"own": "centredentairelanation.ma"
+},
+{
+"n": 10,
+"name": "Centre Dentaire Jerrada - Dr ABASSI Omar",
+"short": "Centre Dentaire Jerrada",
+"cat": "عيادة أسنان",
+"area": "شارع عبد الرحيم بوعبيد",
+"addr": "N°9, So Office Jerrada, 14 Bd Abderrahim Bouabid",
+"phone": "+212 5 22 99 64 94",
+"digits": "212522996494",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=Centre+Dentaire+Jerrada+%7C+Dr+ABASSI+Omar&query_place_id=ChIJ47kzrYbTpw0RDzAnQcjPl4A",
+"own": ""
+},
+{
+"n": 11,
+"name": "Centre Dentaire Family Smile - Dr Oussama El Kacemi",
+"short": "Family Smile",
+"cat": "عيادة أسنان",
+"area": "حي الدريسية",
+"addr": "Rés. Rama Business, Hay Drissia, Bd Abou Chouaib Doukkali, 20320",
+"phone": "+212 5 22 28 00 28",
+"digits": "212522280028",
+"conf": "ضعيفة",
+"maps": "https://www.google.com/maps/search/?api=1&query=Centre+Dentaire+Family+Smile+-+Dr+Oussama+El+Kacemi&query_place_id=ChIJOyNvRHTNpw0RbcmzPTxouoQ",
+"own": ""
+},
+{
+"n": 12,
+"name": "Kazbannou Dental Center",
+"short": "Kazbannou Dental Center",
+"cat": "عيادة أسنان",
+"area": "شارع محمد السادس",
+"addr": "Bd Mohammed VI, Casablanca 20250",
+"phone": "+212 5 20 91 84 48",
+"digits": "212520918448",
+"conf": "ضعيفة",
+"maps": "https://www.google.com/maps/search/?api=1&query=Dentiste+Casablanca+%7C+Kazbannou+Dental+Center&query_place_id=ChIJ4chsK3rNpw0RoFY7oFw0ozA",
+"own": ""
+},
+{
+"n": 13,
+"name": "Cabinet Dentaire Dr Badre Berrada",
+"short": "Cabinet Dr Badre Berrada",
+"cat": "عيادة أسنان",
+"area": "زنقة القاهرة",
+"addr": "2 rue du Caire, angle Bd Mohammed VI, Casablanca 20553",
+"phone": "+212 5 22 28 09 00",
+"digits": "212522280900",
+"conf": "متوسطة",
+"maps": "https://www.google.com/maps/search/?api=1&query=Cabinet+Dentaire+Dr+Badre+Berrada&query_place_id=ChIJDy3lv07Npw0RMGfs4PdXzxY",
+"own": ""
+},
+{
+"n": 14,
+"name": "Café Winos & Restaurant",
+"short": "Café Winos",
+"cat": "مقهى/مطعم",
+"area": "شارع بير أنزران",
+"addr": "Boulevard Bir Anzarane, Casablanca",
+"phone": "+212 5 22 99 06 06",
+"digits": "212522990606",
+"conf": "ضعيفة",
+"maps": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+Winos+%26+Restaurant&query_place_id=ChIJ1XvnFADTpw0R6tksscA1S94",
+"own": ""
+},
+{
+"n": 15,
+"name": "Le Doge Café",
+"short": "Le Doge Café",
+"cat": "مقهى/مطعم",
+"area": "زنقة الدكتور فير",
+"addr": "9 Rue Dr Veyre, Casablanca 20250",
+"phone": "+212 5 22 46 78 00",
+"digits": "212522467800",
+"conf": "متوسطة",
+"maps": "https://www.google.com/maps/search/?api=1&query=Le+Doge+Caf%C3%A9&query_place_id=ChIJm2Hx9NbTpw0RcivFx1DiyY0",
+"own": ""
+},
+{
+"n": 16,
+"name": "Café Les Bordelaises",
+"short": "Café Les Bordelaises",
+"cat": "مقهى/مطعم",
+"area": "زنقة ابن عساكر",
+"addr": "33 Rue Ibnou Assakir, angle Rue Ibnou Hazem",
+"phone": "+212 5 21 05 33 31",
+"digits": "212521053331",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+Les+Bordelaises&query_place_id=ChIJ-QNQLADTpw0RgjMRhyX3qIU",
+"own": ""
+},
+{
+"n": 17,
+"name": "LA FABBRICA Café Restaurant & Pâtisserie",
+"short": "LA FABBRICA",
+"cat": "مقهى/مطعم",
+"area": "زنقة ديكس 20370",
+"addr": "2 Rue d'Aix, Casablanca 20370",
+"phone": "+212 5 20 58 50 50",
+"digits": "212520585050",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=LA+FABBRICA+Caf%C3%A9+Restaurant+%26+P%C3%A2tisserie&query_place_id=ChIJRX8mk-fTpw0RvBPU-31PQw0",
+"own": ""
+},
+{
+"n": 18,
+"name": "Larsons Café Bistrot Gourmand",
+"short": "Larsons Café",
+"cat": "مقهى/مطعم",
+"area": "زنقة حفيظ إبراهيم",
+"addr": "25 Rue Hafid Ibrahim, Casablanca 20060",
+"phone": "+212 5 20 33 33 69",
+"digits": "212520333369",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=Larsons+Caf%C3%A9+Bistrot+Gourmand&query_place_id=ChIJSdulv1zTpw0RYpkABuGlGu0",
+"own": ""
+},
+{
+"n": 19,
+"name": "Belati Brunch & Coffee",
+"short": "Belati",
+"cat": "مقهى/مطعم",
+"area": "زنقة موليير",
+"addr": "4 Rue Molière, Casablanca 20250",
+"phone": "+212 5 20 63 60 46",
+"digits": "212520636046",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=Belati+Brunch+%26+Coffee&query_place_id=ChIJq79b4sbTpw0RYcmqf3yfjMA",
+"own": ""
+},
+{
+"n": 20,
+"name": "Papers Club Casablanca",
+"short": "Papers Club",
+"cat": "مقهى/مطعم",
+"area": "زنقة إبراهيم النخعي",
+"addr": "108 Rue Brahim Nakhai, Dar-el-Beida 20250",
+"phone": "+212 5 20 35 98 71",
+"digits": "212520359871",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=Papers+Club+Casablanca&query_place_id=ChIJsfZWXZTTpw0RcuVkRG1N2eI",
+"own": ""
+},
+{
+"n": 21,
+"name": "THE GYM FACTORY",
+"short": "The Gym Factory",
+"cat": "قاعة رياضة",
+"area": "زنقة المنازيز 20330",
+"addr": "8 Rue al manaziz, Casablanca 20330",
+"phone": "+212 6 60 35 49 54",
+"digits": "212660354954",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=THE+GYM+FACTORY&query_place_id=ChIJO32MRQDTpw0R74is3rpkpz0",
+"own": ""
+},
+{
+"n": 22,
+"name": "BODY MASTER GYM CASA",
+"short": "Body Master Gym",
+"cat": "قاعة رياضة",
+"area": "الدار البيضاء 20320",
+"addr": "Casablanca 20320",
+"phone": "+212 6 93 72 79 99",
+"digits": "212693727999",
+"conf": "متوسطة",
+"maps": "https://www.google.com/maps/search/?api=1&query=BODY+MASTER+GYM+CASA&query_place_id=ChIJa-2qplDNpw0R1RuDLwuIoV8",
+"own": ""
+},
+{
+"n": 23,
+"name": "ZS GYM",
+"short": "ZS Gym",
+"cat": "قاعة رياضة",
+"area": "لافيليت",
+"addr": "La Villette, 12 Rue Zineb Ishak, Casablanca 20320",
+"phone": "+212 6 70 73 16 12",
+"digits": "212670731612",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=ZS+GYM&query_place_id=ChIJVZjRUR7Npw0ReUaLQgI1c38",
+"own": ""
+},
+{
+"n": 24,
+"name": "Mega Form",
+"short": "Mega Form",
+"cat": "قاعة رياضة",
+"area": "درب الميطر 20550",
+"addr": "Rue A, Derb El Miter, Casablanca 20550",
+"phone": "+212 5 22 83 80 30",
+"digits": "212522838030",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=Mega+Form&query_place_id=ChIJTxlHHefNpw0Rva_IZ5Wyc2w",
+"own": ""
+},
+{
+"n": 25,
+"name": "CLUB RIM 2 MARS",
+"short": "Club Rim 2 Mars",
+"cat": "قاعة رياضة",
+"area": "2 مارس",
+"addr": "22 Rue de Bruxelles, Dar-el-Beida 20250",
+"phone": "+212 6 61 35 27 72",
+"digits": "212661352772",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=CLUB+RIM+2+MARS&query_place_id=ChIJ9TZbKI7Tpw0RYOiXJ2eTWn4",
+"own": ""
+},
+{
+"n": 26,
+"name": "Auto Ecole Choukri",
+"short": "Auto École Choukri",
+"cat": "مدرسة تعليم السياقة",
+"area": "زنقة أحمد الصباغ",
+"addr": "146 Rue Ahmed Sebbagh, Casablanca 20250",
+"phone": "+212 5 20 02 47 35",
+"digits": "212520024735",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=Auto+Ecole+Choukri&query_place_id=ChIJuSyz1gLNpw0RYo7VntG0ffg",
+"own": ""
+},
+{
+"n": 27,
+"name": "AUTO ÉCOLE SMIHA",
+"short": "Auto École Smiha",
+"cat": "مدرسة تعليم السياقة",
+"area": "ساحة النصر",
+"addr": "8 Rue Mohammed Laaroussi, Rés. Seghir, Place de la Victoire",
+"phone": "+212 6 04 76 55 22",
+"digits": "212604765522",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=AUTO+%C3%89COLE+SMIHA&query_place_id=ChIJfQFeGirNpw0Recq0P5wErsg",
+"own": ""
+},
+{
+"n": 28,
+"name": "Auto Ecole Bahri Achraf",
+"short": "Auto École Bahri Achraf",
+"cat": "مدرسة تعليم السياقة",
+"area": "شارع عبد القادر الصحراوي",
+"addr": "Av. Abdelkader Sehraoui, Rés. Almanzah GH 17 N°1, 20250",
+"phone": "+212 6 61 81 35 59",
+"digits": "212661813559",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=Auto+Ecole+Bahri+Achraf&query_place_id=ChIJBelz6XAzpg0RlItAx1p4Suw",
+"own": ""
+},
+{
+"n": 29,
+"name": "Auto Ecole Belvedere Kiram",
+"short": "Auto École Belvedere Kiram",
+"cat": "مدرسة تعليم السياقة",
+"area": "بلفيدير",
+"addr": "20 rue Saint Omer, Bd Emile Zola, Casablanca 20250",
+"phone": "+212 6 61 31 60 66",
+"digits": "212661316066",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=Auto+Ecole+Belvedere+Kiram&query_place_id=ChIJPViGf3DNpw0RWwTKNDCVUCU",
+"own": ""
+},
+{
+"n": 30,
+"name": "Auto Ecole Joud",
+"short": "Auto École Joud",
+"cat": "مدرسة تعليم السياقة",
+"area": "جميلة 5 — 20430",
+"addr": "Jamila 5, N°19, Rue 37, Casablanca 20430",
+"phone": "+212 6 49 95 99 11",
+"digits": "212649959911",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=Auto+Ecole+Joud&query_place_id=ChIJLcjM8hUzpg0RGCtVWAN_9xw",
+"own": ""
+},
+{
+"n": 31,
+"name": "ALAMAL IMMOBILIER",
+"short": "Alamal Immobilier",
+"cat": "وكالة عقارية",
+"area": "زنقة الجذور",
+"addr": "Rés. Elysee 4, 59 Rue des Racines, Casablanca",
+"phone": "+212 6 61 20 07 80",
+"digits": "212661200780",
+"conf": "ضعيفة",
+"maps": "https://www.google.com/maps/search/?api=1&query=Alamal+Immobilier&query_place_id=ChIJ98DF3PDSpw0RV7qDOJV5o-8",
+"own": "alamal-immobilier.ma"
+},
+{
+"n": 32,
+"name": "L'Expert Immobilier Casablanca",
+"short": "L'Expert Immobilier",
+"cat": "وكالة عقارية",
+"area": "زنقة موليير",
+"addr": "6 Rue Molière, Casablanca 20050",
+"phone": "+212 6 79 46 91 82",
+"digits": "212679469182",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=L%27Expert+Immobilier+Casablanca&query_place_id=ChIJJWbIm-7Spw0RJSCQpQcaT2Q",
+"own": "lexpertimmobilier.com"
+},
+{
+"n": 33,
+"name": "Idéal Logement",
+"short": "Idéal Logement",
+"cat": "وكالة عقارية",
+"area": "شارع أنفا",
+"addr": "75 Bd d'Anfa, Casablanca 20250",
+"phone": "+212 6 72 96 19 22",
+"digits": "212672961922",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=Id%C3%A9al+Logement&query_place_id=ChIJ_5PfLK_Tpw0RH8gJSLRvJVo",
+"own": "ideallogement.wordpress.com"
+},
+{
+"n": 34,
+"name": "Mr L'immobilier Agency",
+"short": "Mr L'immobilier",
+"cat": "وكالة عقارية",
+"area": "زنقة ابن جاهر",
+"addr": "Lotissement Bayrouni, Imm Dar Salam, Rue Ibn Jahir, 20040",
+"phone": "+212 6 44 35 60 16",
+"digits": "212644356016",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=Mr+L%27immobilier+Agency+%7C+Agence+immobili%C3%A8re+%C3%A0+Casablanca+%7C+Real+Estate+Agency+In+Casablanca&query_place_id=ChIJUcy6iFnTpw0RKc05GNDwEPU",
+"own": "mrlimmobilier.com"
+},
+{
+"n": 35,
+"name": "8th Avenue - Agence Immobilière",
+"short": "8th Avenue",
+"cat": "وكالة عقارية",
+"area": "زنقة أحمد الناصري 20340",
+"addr": "21 Rue Ahmed Ennassiri, Rés. Andalous, Dar-el-Beida 20340",
+"phone": "+212 5 22 99 29 89",
+"digits": "212522992989",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=8th+Avenue+-+Agence+Immobili%C3%A8re&query_place_id=ChIJcR0ba7zSpw0RyNqsm57kUDU",
+"own": ""
+},
+{
+"n": 36,
+"name": "Garage mecanique Genral MAAZANI",
+"short": "Garage Maazani",
+"cat": "ميكانيك سيارات",
+"area": "زنقة أحمد الصباغ",
+"addr": "Rue Ahmed Sebbagh, Casablanca 20250",
+"phone": "+212 6 61 17 75 65",
+"digits": "212661177565",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=Garage+mecanique+Genral+MAAZANI&query_place_id=ChIJme1KT0bNpw0RzKrpn1fLbVc",
+"own": ""
+},
+{
+"n": 37,
+"name": "City Car Repair CCR Auto",
+"short": "CCR Auto",
+"cat": "ميكانيك سيارات",
+"area": "شارع المحطة — CCR",
+"addr": "CCR 36, Bd de la Gare, Casablanca 20250",
+"phone": "+212 5 22 34 20 20",
+"digits": "212522342020",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=City+Car+Repair+CCR+Auto&query_place_id=ChIJ9Q0fm33Mpw0RVWbaltl-fdQ",
+"own": "ccrauto.ma"
+},
+{
+"n": 38,
+"name": "GARAGE PLUS",
+"short": "Garage Plus",
+"cat": "ميكانيك سيارات",
+"area": "زنقة الجيروفلي",
+"addr": "Angle chemin des Giroflées et Allée Koronfol, 20250",
+"phone": "+212 5 20 01 99 65",
+"digits": "212520019965",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=GARAGE+PLUS&query_place_id=ChIJ9y8h5_jNpw0RbsFuZGOkVTo",
+"own": ""
+},
+{
+"n": 39,
+"name": "Mondial Auto Garage",
+"short": "Mondial Auto",
+"cat": "ميكانيك سيارات",
+"area": "الياسمين",
+"addr": "Yasmine (ex rue d'Aumale), Rue 12, Casablanca 20250",
+"phone": "+212 5 22 26 74 30",
+"digits": "212522267430",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=Mondial+Auto+Garage&query_place_id=ChIJFbc895jSpw0R9SM3tZSiQjo",
+"own": ""
+},
+{
+"n": 40,
+"name": "Garage Le Havre",
+"short": "Garage Le Havre",
+"cat": "ميكانيك سيارات",
+"area": "زنقة فيدج",
+"addr": "29 Rue Felix et Max Guedj, Casablanca 20100",
+"phone": "+212 5 22 27 71 32",
+"digits": "212522277132",
+"conf": "عالية",
+"maps": "https://www.google.com/maps/search/?api=1&query=Garage+Le+Havre&query_place_id=ChIJy1AYtZrSpw0Rb9q86YB_ldQ",
+"own": ""
+}
+];
+const KEY = 'casa_sent_v1';
+const TPL_AR = "سلام، معاك ياسين من كازا.\nكنعاون المقاولات الصغيرة فكازا يصاوبو محتوى بالعربية لصفحتهم: 12 فيديو قصير فالشهر + مقالين، و الكتابة ديال المنشورات. 2500 درهم فالشهر.\nواش نتي اللي كتدير الصفحة ديال {NAME}؟ إلا بغيتي كنصيفط ليك التفاصيل فصفحة وحدة.";
+const TPL_FR = "Bonjour, c'est Yacine (Casablanca).\nJ'aide les petits commerces à publier du contenu en arabe sur leur page : 12 vidéos courtes par mois + 2 articles, avec les légendes et les hashtags. 2 500 DH par mois.\nC'est bien vous qui gérez la page de {NAME} ? Je peux vous envoyer le détail en une page.";
+
+function load(){ try{ return new Set(JSON.parse(localStorage.getItem(KEY)||'[]')); }catch(e){ return new Set(); } }
+function save(s){ try{ localStorage.setItem(KEY, JSON.stringify([...s])); }catch(e){} }
+let sent = load();
+let filter = 'all';
+
+const msgAr = r => TPL_AR.replace('{NAME}', r.short);
+const msgFr = r => TPL_FR.replace('{NAME}', r.short);
+const wa = (r,t) => 'https://wa.me/' + r.digits + '?text=' + encodeURIComponent(t);
+
+const cats = ['all', ...new Set(ROWS.map(r=>r.cat))];
+const chips = document.getElementById('chips');
+cats.forEach(c=>{
+  const b=document.createElement('button');
+  b.className='chip'+(c==='all'?' on':'');
+  b.textContent = c==='all' ? 'الكل' : c;
+  b.onclick=()=>{ filter=c; [...chips.children].forEach(x=>x.classList.remove('on')); b.classList.add('on'); render(); };
+  chips.appendChild(b);
+});
+
+function render(){
+  const list=document.getElementById('list');
+  list.innerHTML='';
+  const shown = ROWS.filter(r=> filter==='all' || r.cat===filter);
+  if(!shown.length){ list.innerHTML='<div class="empty">ما كاين حتى واحد فهاد الصنف.</div>'; }
+  shown.forEach(r=>{
+    const done = sent.has(r.n);
+    const c=document.createElement('div');
+    c.className='card'+(done?' done':'');
+    const isMob = '67'.includes(r.digits[3]);
+    c.innerHTML = `
+      <div class="top">
+        <span class="num">${r.n}</span>
+        <div class="nm">${r.short}</div>
+        <span class="badge ${isMob?'mob':'land'}">${isMob?'موبايل':'ثابت'}</span>
+      </div>
+      <div class="meta">${r.cat} · ${r.area}</div>
+      <div class="ph">
+        <a href="tel:${r.phone.replace(/\s/g,'')}">${r.phone}</a>
+        <span class="conf">${r.conf}</span>
+        <a class="maps" href="${r.maps}" target="_blank" rel="noopener">Maps</a>
+      </div>
+      <div class="acts">
+        <a class="wa" href="${wa(r,msgAr(r))}" target="_blank" rel="noopener">واتساب</a>
+        <a class="fr" href="${wa(r,msgFr(r))}" target="_blank" rel="noopener">FR</a>
+        <label class="chk"><input type="checkbox" ${done?'checked':''} data-n="${r.n}">صيفطت</label>
+      </div>
+      <details><summary>شوف الرسالة</summary><div class="msg">${msgAr(r).replace(/</g,'&lt;')}</div></details>`;
+    list.appendChild(c);
+  });
+  list.querySelectorAll('input[type=checkbox]').forEach(inp=>{
+    inp.onchange=()=>{
+      const n=+inp.dataset.n;
+      if(inp.checked) sent.add(n); else sent.delete(n);
+      save(sent); inp.closest('.card').classList.toggle('done', inp.checked); counts();
+    };
+  });
+  counts();
+}
+function counts(){
+  document.getElementById('tot').textContent = ROWS.length;
+  document.getElementById('left').textContent = ROWS.length - sent.size;
+  document.getElementById('sent').textContent = sent.size + ' مصيفط';
+  document.getElementById('bar').style.width = (sent.size/ROWS.length*100).toFixed(1)+'%';
+}
+render();
+</script>
+</body>
+</html>
