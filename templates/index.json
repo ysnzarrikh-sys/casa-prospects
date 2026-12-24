@@ -1,0 +1,306 @@
+{
+ "schema": "flyer-template-library/1",
+ "name": "خزانة الفلاير — bibliothèque de gabarits flyer A5",
+ "updated": "2026-12-24",
+ "canvas": {
+  "w": 1500,
+  "h": 2121,
+  "note": "A5 portrait, rendu canvas 1500x2121 px"
+ },
+ "how_used": "index.html charge ce fichier au démarrage; pour chaque fiche il prend le gabarit dont goodFor contient le sous-type (profileFor().key), à tour de rôle par ordinal; si le fichier manque, le générateur retombe sur ses compositions internes A-D.",
+ "fonts": {
+  "playfair": "Playfair Display",
+  "cormorant": "Cormorant Garamond",
+  "inter": "Inter",
+  "montserrat": "Montserrat"
+ },
+ "sources": [
+  {
+   "id": "lucide",
+   "name": "Lucide Icons",
+   "url": "https://lucide.dev/",
+   "license": {
+    "id": "ISC",
+    "title": "ISC License",
+    "url": "https://lucide.dev/license",
+    "text_file": "LICENSES/ISC-lucide.txt"
+   },
+   "commercial_ok": true,
+   "attribution_required": false,
+   "modifications_ok": true,
+   "what_we_took": "21 pictogrammes (trait 24x24) convertis en tracés canvas: key, wrench, scissors, cog, cpu, crown, cross, graduation-cap, sandwich, dumbbell, flame, leaf, house, flower, coffee, utensils, life-buoy, sparkles",
+   "how_taken": "API publique iconify.design (lucide.json), conversion des balises SVG en un seul tracé 'd'",
+   "verified": "2026-12-24",
+   "note": "ISC: 'permission to use, copy, modify, and/or distribute this software for any purpose with or without fee' — le fichier de licence accompagne la bibliothèque."
+  },
+  {
+   "id": "tabler",
+   "name": "Tabler Icons",
+   "url": "https://tabler.io/icons",
+   "license": {
+    "id": "MIT",
+    "title": "MIT License",
+    "url": "https://github.com/tabler/tabler-icons/blob/main/LICENSE",
+    "text_file": "LICENSES/MIT-tabler.txt"
+   },
+   "commercial_ok": true,
+   "attribution_required": false,
+   "modifications_ok": true,
+   "what_we_took": "pictogramme dental (dent) — absent de Lucide",
+   "how_taken": "API publique iconify.design (tabler.json)",
+   "verified": "2026-12-24",
+   "note": "MIT: usage commercial, modification et redistribution autorisés; le texte de licence accompagne la bibliothèque."
+  },
+  {
+   "id": "googlefonts",
+   "name": "Google Fonts",
+   "url": "https://fonts.google.com/",
+   "license": {
+    "id": "OFL-1.1",
+    "title": "SIL Open Font License 1.1",
+    "url": "https://openfontlicense.org/open-font-license-official-text/",
+    "text_file": "LICENSES/OFL-playfair-display.txt"
+   },
+   "commercial_ok": true,
+   "attribution_required": false,
+   "modifications_ok": true,
+   "what_we_took": "4 familles chargées par CSS: Playfair Display, Cormorant Garamond, Inter, Montserrat",
+   "how_taken": "fonts.googleapis.com (lien CSS), fichiers OFL.txt de chaque famille récupérés depuis github.com/google/fonts",
+   "verified": "2026-12-24",
+   "note": "OFL 1.1: usage commercial et intégration libre; les 4 fichiers OFL (un par famille) sont dans LICENSES/."
+  }
+ ],
+ "rejected_sources": [
+  {
+   "name": "Canva",
+   "url": "https://www.canva.com/policies/content-license-agreement/",
+   "reason": "interdit exactement l'usage demandé",
+   "clause": "§6 (Free Content, Prohibited uses) 2. 'Download the Free Content on a standalone basis'; 3. 'Use the Free Content in templates ... for distribution and/or sale to third parties'; 4. 'Use the Free Content in design template applications intended for resale ... including ... brochure design templates'. Le contenu Pro (§3) ne peut pas non plus être distribué seul."
+  },
+  {
+   "name": "Freepik / Magnific",
+   "url": "https://www.freepik.com/legal/terms-of-use",
+   "reason": "usage gratuit conditionné à l'attribution, et interdiction de céder le contenu",
+   "clause": "§8.1: la licence gratuite est 'conditioned upon any use by the User being duly attributed', et l'utilisateur s'engage à ce qu'il '4. Does not resell, assign, transfer or sublicense the Magnific Content or any derived work'."
+  },
+  {
+   "name": "Pixabay",
+   "url": "https://pixabay.com/service/license-summary/",
+   "reason": "photos utilisables dans un visuel, mais pas redistribuables telles quelles",
+   "clause": "'You cannot sell or distribute Content (either in digital or physical form) on a Standalone basis' — une bibliothèque de modèles serait une redistribution."
+  },
+  {
+   "name": "Vecteezy, template.net, Adobe Express, autres 'free templates'",
+   "url": "https://www.vecteezy.com/terms",
+   "reason": "même famille de licences: attribution, pas de redistribution en bibliothèque, souvent un abonnement pour l'usage commercial",
+   "clause": "non retenus sans vérification écrite; aucun élément n'en provient."
+  }
+ ],
+ "compositions": {
+  "A": "panneau photo/ornement latéral + colonne de texte",
+  "B": "composition centrée, médaillon, prestations sur deux colonnes",
+  "C": "photo ou médaillon en haut, bandeau de prestations",
+  "D": "colonne photo pleine hauteur à droite, texte à gauche",
+  "E": "bandeau d'en-tête + prestations en cartes à deux colonnes",
+  "F": "colonne typographique à gauche, liste de prestations à droite"
+ },
+ "templates": [
+  {
+   "id": "salon-or",
+   "name": "Salon · panneau photo or",
+   "layout": "A",
+   "palette": "gold",
+   "pattern": "moucharabieh",
+   "serif": "playfair",
+   "sans": "inter",
+   "goodFor": [
+    "coiffure",
+    "beaute",
+    "academie"
+   ],
+   "purpose": "salons avec photos: panneau photo à gauche, nom et prestations à droite",
+   "source": "own",
+   "license": "own-work"
+  },
+  {
+   "id": "salon-champagne",
+   "name": "Salon · médaillon champagne",
+   "layout": "C",
+   "palette": "champagne",
+   "pattern": "zellige8",
+   "serif": "playfair",
+   "sans": "inter",
+   "goodFor": [
+    "coiffure",
+    "beaute",
+    "academie"
+   ],
+   "purpose": "salons: grande photo en haut, nom, bandeau des prestations",
+   "source": "own",
+   "license": "own-work"
+  },
+  {
+   "id": "dent-cabinet",
+   "name": "Dentaire · médaillon ivoire",
+   "layout": "B",
+   "palette": "champagne",
+   "pattern": "dots",
+   "serif": "cormorant",
+   "sans": "inter",
+   "goodFor": [
+    "cabinet",
+    "ortho"
+   ],
+   "purpose": "cabinets dentaires sans photo: composition centrée, médaillon de l'icône",
+   "source": "own",
+   "license": "own-work"
+  },
+  {
+   "id": "dent-centre",
+   "name": "Dentaire · bandeau et cartes",
+   "layout": "E",
+   "palette": "ivoire",
+   "pattern": "moucharabieh",
+   "serif": "cormorant",
+   "sans": "montserrat",
+   "goodFor": [
+    "centre",
+    "ortho",
+    "cabinet"
+   ],
+   "purpose": "centres dentaires: bandeau d'en-tête, prestations en cartes à deux colonnes",
+   "source": "own",
+   "license": "own-work"
+  },
+  {
+   "id": "cafe-ardoise",
+   "name": "Café · colonne typographique",
+   "layout": "F",
+   "palette": "ivoire",
+   "pattern": "dots",
+   "serif": "cormorant",
+   "sans": "montserrat",
+   "goodFor": [
+    "cafe",
+    "snack"
+   ],
+   "purpose": "cafés et snacks: colonne de gauche typographique, liste à droite",
+   "source": "own",
+   "license": "own-work"
+  },
+  {
+   "id": "resto-cuivre",
+   "name": "Restaurant · rayons cuivre",
+   "layout": "B",
+   "palette": "copper",
+   "pattern": "rays",
+   "serif": "playfair",
+   "sans": "inter",
+   "goodFor": [
+    "restaurant",
+    "cafe"
+   ],
+   "purpose": "restaurants: composition centrée avec rayons art déco",
+   "source": "own",
+   "license": "own-work"
+  },
+  {
+   "id": "sport-force",
+   "name": "Sport · rayons cuivre",
+   "layout": "C",
+   "palette": "copper",
+   "pattern": "rays",
+   "serif": "montserrat",
+   "sans": "montserrat",
+   "goodFor": [
+    "salle",
+    "club"
+   ],
+   "purpose": "salles de sport: photo ou médaillon en haut, bandeau d'énergie",
+   "source": "own",
+   "license": "own-work"
+  },
+  {
+   "id": "sport-studio",
+   "name": "Studio · zellige",
+   "layout": "F",
+   "palette": "zellige",
+   "pattern": "zellige8",
+   "serif": "cormorant",
+   "sans": "montserrat",
+   "goodFor": [
+    "studio",
+    "salle"
+   ],
+   "purpose": "studios et yoga: colonne typographique, palette zellige",
+   "source": "own",
+   "license": "own-work"
+  },
+  {
+   "id": "auto-ecole-route",
+   "name": "Auto-école · colonne or",
+   "layout": "D",
+   "palette": "gold",
+   "pattern": "zellige8",
+   "serif": "playfair",
+   "sans": "inter",
+   "goodFor": [
+    "autoecole",
+    "formation",
+    "moto"
+   ],
+   "purpose": "auto-écoles: colonne décorative à droite, nom et prestations à gauche",
+   "source": "own",
+   "license": "own-work"
+  },
+  {
+   "id": "immo-cle",
+   "name": "Immobilier · bandeau champagne",
+   "layout": "E",
+   "palette": "champagne",
+   "pattern": "moucharabieh",
+   "serif": "playfair",
+   "sans": "inter",
+   "goodFor": [
+    "vente",
+    "gestion",
+    "syndic"
+   ],
+   "purpose": "agences immobilières: bandeau d'en-tête et cartes de prestations",
+   "source": "own",
+   "license": "own-work"
+  },
+  {
+   "id": "garage-atelier",
+   "name": "Garage · panneau cuivre",
+   "layout": "A",
+   "palette": "copper",
+   "pattern": "dots",
+   "serif": "playfair",
+   "sans": "inter",
+   "goodFor": [
+    "mecanique",
+    "reparation"
+   ],
+   "purpose": "garages: panneau ornemental avec l'icône métier, prestations à droite",
+   "source": "own",
+   "license": "own-work"
+  },
+  {
+   "id": "garage-diag",
+   "name": "Diagnostic · indigo",
+   "layout": "F",
+   "palette": "indigo",
+   "pattern": "rays",
+   "serif": "cormorant",
+   "sans": "montserrat",
+   "goodFor": [
+    "diagnostic",
+    "reparation"
+   ],
+   "purpose": "diagnostic auto: colonne typographique, palette indigo",
+   "source": "own",
+   "license": "own-work"
+  }
+ ]
+}
