@@ -123,6 +123,18 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:14px 16px 0}
   </div>
 </div>
 <div id="parea"><img id="pimg" alt=""></div>
+<div id="dv" hidden>
+  <div class="ovbar">
+    <button id="dvclose" class="ovb" aria-label="سد">&#10005;</button>
+    <div id="dvname"></div>
+  </div>
+  <div class="dwrap"><div id="dpaper"></div></div>
+  <div class="dact">
+    <button id="dvprint" class="ovb main">طباعة / PDF</button>
+    <button id="dvcopy" class="ovb">نسخ النص</button>
+  </div>
+  <div id="dvhint">الخانات المقطّعة كتتعمر بيدك: عيّر على التليفون و الإيميل و ICE، و كتبهم مرة وحدة، كيتسجلو ف هاد التيليفون و كيبانو ف كل دوفي.</div>
+</div>
 
 <script>
 const ROWS = [
@@ -1648,6 +1660,7 @@ function render(){
       <div class="acts">
         ${cardActions(r)}
         <button class="gen" data-gen="${r.n}">ولّد الديزاين</button>
+        <button class="dvb" data-dv="${r.n}">صاوب دوفي</button>
         <label class="chk"><input type="checkbox" autocomplete="off" ${done?'checked':''} data-n="${r.n}">صيفطت</label>
       </div>
       ${r.mobile_verified?`<details><summary>شوف الرسالة بالدارجة</summary><div class="msg">${msgAr(r).replace(/</g,'&lt;')}</div></details>
@@ -1694,6 +1707,173 @@ document.addEventListener('click', function(e){
   var n = b.parentElement.querySelector('.mailnote');
   if(n) n.hidden = !n.hidden;
 });
+</script>
+<style>
+.dvb{flex:1 1 100%;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #d8c489;background:#fffdf7;color:#5a4614;border-radius:10px;padding:9px 8px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer}
+.dvb::before{content:"";width:9px;height:12px;border:1.6px solid #b08d2e;border-radius:2px;display:inline-block}
+.dvb:active{transform:translateY(1px)}
+#dv{position:fixed;inset:0;z-index:60;background:#0b0b0c;display:flex;flex-direction:column;overflow:auto}
+#dv[hidden]{display:none!important}
+#dv .ovbar{flex:0 0 auto;background:#101011;color:#e6e6e6}
+#dv #dvname{color:#e8cf8d;font-weight:700;font-size:14px}
+#dv .ovbar .ovb{color:#e6e6e6}
+.dwrap{flex:1 1 auto;padding:8px;display:flex;justify-content:center}
+#dpaper{width:100%;max-width:148mm;min-height:210mm;display:flex;flex-direction:column;background:#fff;color:#141414;border-radius:3px;box-shadow:0 6px 24px rgba(0,0,0,.5);padding:9mm 8mm;font-family:Georgia,'Times New Roman',serif;font-size:3.7mm;line-height:1.55;direction:ltr;text-align:left}
+#dpaper .dfoot{margin-top:auto;display:flex;justify-content:space-between;gap:4mm;border-top:.25mm solid #cfcfcf;padding-top:2mm;font-size:2.65mm;color:#777;font-family:Arial,Helvetica,sans-serif}
+#dpaper .dhead{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:.6mm solid #141414;padding-bottom:4mm;margin-bottom:5mm}
+#dpaper .dtitle{font-size:9.2mm;letter-spacing:.6mm;font-weight:700}
+#dpaper .dnum{font-size:3.1mm;text-align:right;line-height:1.6;font-family:Arial,Helvetica,sans-serif}
+#dpaper .cols{display:flex;gap:6mm;margin-bottom:5mm}
+#dpaper .col{flex:1}
+#dpaper .lbl{font-size:2.6mm;letter-spacing:.5mm;text-transform:uppercase;color:#7a6a3a;font-family:Arial,Helvetica,sans-serif;margin-bottom:1.2mm;font-weight:700}
+#dpaper .nm{font-weight:700}
+#dpaper .small{font-size:3.3mm;color:#333}
+#dpaper table{width:100%;border-collapse:collapse;margin:2mm 0 3mm}
+#dpaper th{font-size:2.6mm;letter-spacing:.4mm;text-transform:uppercase;font-family:Arial,Helvetica,sans-serif;text-align:left;border-bottom:.4mm solid #141414;padding:1.6mm 1mm;color:#5a4614}
+#dpaper td{padding:2.4mm 1mm;border-bottom:.2mm solid #d8d8d8;vertical-align:top;font-size:3.5mm}
+#dpaper td.n{white-space:nowrap;text-align:right;font-family:Arial,Helvetica,sans-serif;font-size:3.1mm}
+#dpaper tr.tot td{border-bottom:0;border-top:.6mm solid #141414;font-weight:700;font-size:4.2mm;padding-top:2.6mm}
+#dpaper .cond{font-size:3.2mm;color:#333;margin:2mm 0 6mm}
+#dpaper .sign{display:flex;gap:6mm;margin-top:10mm;font-size:3.2mm}
+#dpaper .sign div{flex:1;border-top:.3mm solid #141414;padding-top:1.6mm;color:#555}
+.df{display:inline-block;min-width:22mm;border-bottom:.25mm dotted #999;padding:0 .8mm;outline:none}
+.df:empty:before{content:attr(data-ph);color:#b3b3b3;letter-spacing:.4mm}
+.df:focus{background:#fffbe8}
+.dact{flex:0 0 auto;display:flex;gap:8px;padding:8px 12px 10px;flex-wrap:wrap}
+.dact .ovb{flex:1 1 30%}
+#dvhint{flex:0 0 auto;color:#bdbdbd;font-size:12px;line-height:1.7;padding:0 12px 14px;text-align:right}
+@media print{
+  body.dv-print #parea{display:none!important}
+  body.dv-print #dv{display:block!important;position:static!important;background:#fff!important;padding:0!important;overflow:visible!important}
+  body.dv-print #dv .ovbar, body.dv-print #dv .dact, body.dv-print #dvhint{display:none!important}
+  body.dv-print .dwrap{padding:0!important;display:block!important}
+  body.dv-print #dpaper{width:148mm!important;max-width:none!important;min-height:210mm!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:11mm 10mm!important}
+}
+</style>
+<script>
+/* ---------------- devis ---------------- */
+const DKEY='casa_devis_v1';
+function dload(){ try{ return JSON.parse(localStorage.getItem(DKEY)||'{}'); }catch(e){ return {}; } }
+function dsave(o){ try{ localStorage.setItem(DKEY, JSON.stringify(o)); }catch(e){} }
+let dinfo = dload();
+let drow = null;
+
+function esc(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function pad2(n){ return (n<10?'0':'')+n; }
+function dnum(r){
+  const d=new Date();
+  return 'DEV-'+String(d.getFullYear()).slice(2)+pad2(d.getMonth()+1)+pad2(d.getDate())+'-'+pad2(r.n);
+}
+function ddate(){
+  const d=new Date();
+  return pad2(d.getDate())+'/'+pad2(d.getMonth()+1)+'/'+d.getFullYear();
+}
+function field(f,ph,wide){
+  return '<span class="df" contenteditable="true" data-f="'+f+'" data-ph="'+(ph||'\u2026\u2026\u2026\u2026')+'"'+(wide?' style="min-width:34mm"':'')+'>'+esc(dinfo[f]||'')+'</span>';
+}
+function renderDevis(r){
+  drow=r;
+  document.getElementById('dvname').textContent = r.short;
+  document.getElementById('dpaper').innerHTML =
+    '<div class="dhead">'+
+      '<div><div class="dtitle">DEVIS</div>'+
+        '<div class="small" style="margin-top:1.5mm">Flyers A5 : design, impression et distribution</div></div>'+
+      '<div class="dnum">N&deg; '+dnum(r)+'<br>Casablanca, le '+ddate()+'</div>'+
+    '</div>'+
+    '<div class="cols">'+
+      '<div class="col"><div class="lbl">Prestataire</div>'+
+        '<div class="nm">Yacine</div>'+
+        '<div class="small">Casablanca</div>'+
+        '<div class="small">T&eacute;l. : '+field('tel')+'</div>'+
+        '<div class="small">E-mail : '+field('mail','\u2026\u2026\u2026\u2026',1)+'</div>'+
+        '<div class="small">ICE : '+field('ice','\u2026\u2026\u2026\u2026')+'</div>'+
+      '</div>'+
+      '<div class="col"><div class="lbl">Client</div>'+
+        '<div class="nm">'+esc(r.name)+'</div>'+
+        '<div class="small">'+esc(r.addr)+'</div>'+
+        '<div class="small">T&eacute;l. '+esc(r.phone)+'</div>'+
+      '</div>'+
+    '</div>'+
+    '<table>'+
+      '<tr><th>D&eacute;signation</th><th style="text-align:right">Qt&eacute;</th><th style="text-align:right">Montant</th></tr>'+
+      '<tr><td>Conception graphique du flyer A5<br><span class="small">Maquette &agrave; votre nom, validation avant impression</span></td><td class="n">1</td><td class="n">inclus</td></tr>'+
+      '<tr><td>Impression de 2 000 flyers A5</td><td class="n">2 000</td><td class="n">inclus</td></tr>'+
+      '<tr><td>Distribution<br><span class="small">Quartier : '+field('quartier','\u2026\u2026\u2026\u2026',1)+'</span></td><td class="n">1</td><td class="n">inclus</td></tr>'+
+      '<tr class="tot"><td>TOTAL TOUT COMPRIS</td><td class="n"></td><td class="n">2 500,00 DH</td></tr>'+
+    '</table>'+
+    '<div class="cond">Validation de la maquette avant impression. Modalit&eacute;s de paiement : &agrave; convenir.</div>'+
+    '<div class="sign"><div>Date</div><div>Bon pour accord &mdash; signature</div></div>'+
+    '<div class="dfoot"><span>Devis N&deg; '+dnum(r)+' &middot; '+ddate()+'</span><span>Yacine &middot; Casablanca</span></div>';
+}
+function openDevis(r){
+  renderDevis(r);
+  const dv=document.getElementById('dv');
+  dv.hidden=false;
+  document.body.style.overflow='hidden';
+  dv.scrollTop=0;
+}
+function closeDevis(){
+  document.getElementById('dv').hidden=true;
+  document.body.style.overflow='';
+}
+document.getElementById('dvclose').onclick=closeDevis;
+document.addEventListener('keydown', function(e){
+  const dv=document.getElementById('dv');
+  if(e.key==='Escape' && dv && !dv.hidden) closeDevis();
+});
+document.addEventListener('click', function(e){
+  const b = e.target.closest ? e.target.closest('[data-dv]') : null;
+  if(!b) return;
+  const r = ROWS.filter(function(x){ return String(x.n)===b.getAttribute('data-dv'); })[0];
+  if(r) openDevis(r);
+});
+document.addEventListener('input', function(e){
+  const f = e.target.closest ? e.target.closest('#dpaper .df') : null;
+  if(!f) return;
+  const k=f.getAttribute('data-f');
+  dinfo[k]=f.textContent.trim();
+  dsave(dinfo);
+});
+function devisText(r){
+  const L=[];
+  L.push('DEVIS N\u00B0 '+dnum(r));
+  L.push('Casablanca, le '+ddate());
+  L.push('');
+  L.push('Prestataire : Yacine, Casablanca');
+  L.push('T\u00E9l. : '+(dinfo.tel||'____________'));
+  L.push('E-mail : '+(dinfo.mail||'____________'));
+  if(dinfo.ice) L.push('ICE : '+dinfo.ice);
+  L.push('');
+  L.push('Client : '+r.name);
+  L.push(r.addr);
+  L.push('T\u00E9l. '+r.phone);
+  L.push('');
+  L.push('- Conception graphique du flyer A5 (maquette \u00E0 votre nom, validation avant impression) : inclus');
+  L.push('- Impression de 2 000 flyers A5 : inclus');
+  const q=document.querySelector('#dpaper .df[data-f="quartier"]');
+  L.push('- Distribution'+(q&&q.textContent.trim()?' (quartier : '+q.textContent.trim()+')':'')+' : inclus');
+  L.push('');
+  L.push('TOTAL TOUT COMPRIS : 2 500,00 DH');
+  L.push('Validation de la maquette avant impression. Modalit\u00E9s de paiement : \u00E0 convenir.');
+  return L.join('\n');
+}
+document.getElementById('dvprint').onclick=function(){
+  document.body.classList.add('dv-print');
+  const done=function(){ document.body.classList.remove('dv-print'); window.removeEventListener('afterprint',done); };
+  window.addEventListener('afterprint',done);
+  setTimeout(function(){ window.print(); setTimeout(done,1500); },60);
+};
+document.getElementById('dvcopy').onclick=function(){
+  const b=this, t=devisText(drow);
+  const ok=function(){ b.textContent='تنسخ \u2713'; setTimeout(function(){ b.textContent='نسخ النص'; },1800); };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){ fb(); }); }
+  else fb();
+  function fb(){
+    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand('copy'); ok(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+};
 </script>
 </body>
 </html>
