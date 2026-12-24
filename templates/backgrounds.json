@@ -1,0 +1,244 @@
+{
+ "schema": "flyer-backgrounds/1",
+ "updated": "2026-12-24",
+ "rule": "Un fond par secteur, et il doit être SANS TEXTE : tout ce que le modèle écrit est cuit dans l'image et mal orthographié. Notre couche de texte passe par-dessus. Le fond est recadré en cover (jamais étiré).",
+ "canvas": {
+  "w": 1500,
+  "h": 2121,
+  "note": "A5 portrait"
+ },
+ "sectors": [
+  {
+   "sector": "academie",
+   "label": "academie",
+   "arabic": "أكاديمية تكوين",
+   "cat": "صالون حلاقة/تجميل",
+   "template": "photo-salon",
+   "background": "templates/backgrounds/salon.jpg",
+   "status": "ready",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "J"
+  },
+  {
+   "sector": "autoecole",
+   "label": "autoecole",
+   "arabic": "مدرسة تعليم السياقة",
+   "cat": "مدرسة تعليم السياقة",
+   "template": "photo-garage",
+   "background": "templates/photos/auto-01.jpg",
+   "status": "placeholder",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "G"
+  },
+  {
+   "sector": "beaute",
+   "label": "beaute",
+   "arabic": "صالون تجميل",
+   "cat": "صالون حلاقة/تجميل",
+   "template": "photo-salon",
+   "background": "templates/backgrounds/salon.jpg",
+   "status": "ready",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "J"
+  },
+  {
+   "sector": "cabinet",
+   "label": "cabinet",
+   "arabic": "عيادة أسنان",
+   "cat": "عيادة أسنان",
+   "template": "photo-salon",
+   "background": "templates/backgrounds/dental.jpg",
+   "status": "ready",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "J"
+  },
+  {
+   "sector": "cafe",
+   "label": "cafe",
+   "arabic": "مقهى",
+   "cat": "مقهى/مطعم",
+   "template": "photo-garage",
+   "background": "templates/backgrounds/restaurant.jpg",
+   "status": "ready",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "G"
+  },
+  {
+   "sector": "centre",
+   "label": "centre",
+   "arabic": "مركز طب الأسنان",
+   "cat": "عيادة أسنان",
+   "template": "photo-salon",
+   "background": "templates/backgrounds/dental.jpg",
+   "status": "ready",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "J"
+  },
+  {
+   "sector": "club",
+   "label": "club",
+   "arabic": "نادي رياضي",
+   "cat": "قاعة رياضة",
+   "template": "photo-salon",
+   "background": "templates/photos/marble-01.jpg",
+   "status": "placeholder",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "J"
+  },
+  {
+   "sector": "coiffure",
+   "label": "coiffure",
+   "arabic": "صالون حلاقة",
+   "cat": "صالون حلاقة/تجميل",
+   "template": "photo-salon",
+   "background": "templates/backgrounds/salon.jpg",
+   "status": "ready",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "J"
+  },
+  {
+   "sector": "diagnostic",
+   "label": "diagnostic",
+   "arabic": "تشخيص السيارات",
+   "cat": "ميكانيك سيارات",
+   "template": "photo-garage",
+   "background": "templates/photos/auto-01.jpg",
+   "status": "placeholder",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "G"
+  },
+  {
+   "sector": "formation",
+   "label": "formation",
+   "arabic": "تكوين السياقة",
+   "cat": "مدرسة تعليم السياقة",
+   "template": "photo-garage",
+   "background": "templates/photos/auto-01.jpg",
+   "status": "placeholder",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "G"
+  },
+  {
+   "sector": "gestion",
+   "label": "gestion",
+   "arabic": "تدبير الكراء",
+   "cat": "وكالة عقارية",
+   "template": "photo-salon",
+   "background": "templates/photos/marble-01.jpg",
+   "status": "placeholder",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "J"
+  },
+  {
+   "sector": "mecanique",
+   "label": "mecanique",
+   "arabic": "ميكانيك السيارات",
+   "cat": "ميكانيك سيارات",
+   "template": "photo-garage",
+   "background": "templates/photos/auto-01.jpg",
+   "status": "placeholder",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "G"
+  },
+  {
+   "sector": "moto",
+   "label": "moto",
+   "arabic": "تكوين الدراجات",
+   "cat": "مدرسة تعليم السياقة",
+   "template": "photo-garage",
+   "background": "templates/photos/auto-01.jpg",
+   "status": "placeholder",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "G"
+  },
+  {
+   "sector": "ortho",
+   "label": "ortho",
+   "arabic": "تقويم الأسنان",
+   "cat": "عيادة أسنان",
+   "template": "photo-salon",
+   "background": "templates/backgrounds/dental.jpg",
+   "status": "ready",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "J"
+  },
+  {
+   "sector": "reparation",
+   "label": "reparation",
+   "arabic": "إصلاح السيارات",
+   "cat": "ميكانيك سيارات",
+   "template": "photo-garage",
+   "background": "templates/photos/auto-01.jpg",
+   "status": "placeholder",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "G"
+  },
+  {
+   "sector": "restaurant",
+   "label": "restaurant",
+   "arabic": "مطعم",
+   "cat": "مقهى/مطعم",
+   "template": "photo-garage",
+   "background": "templates/backgrounds/restaurant.jpg",
+   "status": "ready",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "G"
+  },
+  {
+   "sector": "salle",
+   "label": "salle",
+   "arabic": "قاعة رياضة",
+   "cat": "قاعة رياضة",
+   "template": "photo-salon",
+   "background": "templates/photos/marble-01.jpg",
+   "status": "placeholder",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "J"
+  },
+  {
+   "sector": "snack",
+   "label": "snack",
+   "arabic": "وجبات سريعة",
+   "cat": "مقهى/مطعم",
+   "template": "photo-garage",
+   "background": "templates/backgrounds/restaurant.jpg",
+   "status": "ready",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "G"
+  },
+  {
+   "sector": "studio",
+   "label": "studio",
+   "arabic": "ستوديو رياضة",
+   "cat": "قاعة رياضة",
+   "template": "photo-salon",
+   "background": "templates/photos/marble-01.jpg",
+   "status": "placeholder",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "J"
+  },
+  {
+   "sector": "syndic",
+   "label": "syndic",
+   "arabic": "تسيير العمارات",
+   "cat": "وكالة عقارية",
+   "template": "photo-salon",
+   "background": "templates/photos/marble-01.jpg",
+   "status": "placeholder",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "J"
+  },
+  {
+   "sector": "vente",
+   "label": "vente",
+   "arabic": "وكالة عقارية",
+   "cat": "وكالة عقارية",
+   "template": "photo-salon",
+   "background": "templates/photos/marble-01.jpg",
+   "status": "placeholder",
+   "note": "fond de substitution (photo CC0) — à remplacer par un fond propre sans texte",
+   "layout": "J"
+  }
+ ],
+ "_note": "template = gabarit pleine page (J = médaillon, G = texte haut). Un fond fourni est recadré « cover », jamais étiré."
+}

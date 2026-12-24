@@ -7,7 +7,7 @@
   "h": 2121,
   "note": "A5 portrait, rendu canvas 1500x2121 px"
  },
- "how_used": "index.html charge ce fichier au démarrage; pour chaque fiche il prend le gabarit dont goodFor contient le sous-type (profileFor().key), à tour de rôle par ordinal; si le fichier manque, le générateur retombe sur ses compositions internes A-D.",
+ "how_used": "index.html charge ce fichier au démarrage; pour chaque fiche il prend le gabarit dont goodFor contient le sous-type (profileFor().key), à tour de rôle par ordinal; si le fichier manque, le générateur retombe sur ses compositions internes A-D. Les gabarits avec \"photo\" dessinent une photographie (photos/); la photo du commerce, quand elle existe, passe avant celle du métier. Les libellés arabes des métiers sont dans \"labels\".",
  "fonts": {
   "playfair": "Playfair Display",
   "cormorant": "Cormorant Garamond",
@@ -68,6 +68,24 @@
    "how_taken": "fonts.googleapis.com (lien CSS), fichiers OFL.txt de chaque famille récupérés depuis github.com/google/fonts",
    "verified": "2026-12-24",
    "note": "OFL 1.1: usage commercial et intégration libre; les 4 fichiers OFL (un par famille) sont dans LICENSES/."
+  },
+  {
+   "id": "wikimedia-cc0",
+   "name": "Wikimedia Commons (photos CC0 / domaine public)",
+   "url": "https://commons.wikimedia.org/",
+   "license": {
+    "id": "CC0-1.0",
+    "title": "Creative Commons Zero 1.0 (dedication to the public domain)",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "text_file": "LICENSES/CC0-1.0.txt"
+   },
+   "commercial_ok": true,
+   "attribution_required": false,
+   "modifications_ok": true,
+   "what_we_took": "3 photographies (cabinet dentaire, compartiment moteur, marbre) — aucune personne identifiable, aucune enseigne d'une autre entreprise",
+   "how_taken": "API Wikimedia Commons (action=query, imageinfo/extmetadata), licence lue fichier par fichier, image recadrée et réduite à 1800 px",
+   "verified": "2026-12-24",
+   "note": "CC0: dédicace au domaine public, usage commercial libre, aucune attribution obligatoire (elle est donnée quand même dans photos[]). Les fichiers d'origine et leurs pages sont listés dans photos[]."
   }
  ],
  "rejected_sources": [
@@ -301,6 +319,224 @@
    "purpose": "diagnostic auto: colonne typographique, palette indigo",
    "source": "own",
    "license": "own-work"
+  },
+  {
+   "id": "photo-salon",
+   "name": "Salon · matière et médaillon photo",
+   "layout": "J",
+   "palette": "gold",
+   "pattern": "none",
+   "serif": "playfair",
+   "sans": "inter",
+   "goodFor": [
+    "coiffure",
+    "beaute",
+    "academie"
+   ],
+   "purpose": "salons: fond matière photographique, photo du commerce en grand médaillon, texte par-dessus",
+   "photo": "marble-01",
+   "source": "own",
+   "license": "own-work",
+   "photo_rule": "photo du commerce si elle existe, sinon la photo du métier"
+  },
+  {
+   "id": "photo-dent",
+   "name": "Dentaire · photo en bandeau",
+   "layout": "H",
+   "palette": "champagne",
+   "pattern": "none",
+   "serif": "cormorant",
+   "sans": "inter",
+   "goodFor": [
+    "cabinet",
+    "centre",
+    "ortho"
+   ],
+   "purpose": "cabinets dentaires: photo en bandeau haut, texte et prestations sur fond sombre",
+   "photo": "dental-01",
+   "source": "own",
+   "license": "own-work",
+   "photo_rule": "photo du commerce si elle existe, sinon la photo du métier"
+  },
+  {
+   "id": "photo-garage",
+   "name": "Garage · photo pleine page",
+   "layout": "G",
+   "palette": "copper",
+   "pattern": "none",
+   "serif": "playfair",
+   "sans": "inter",
+   "goodFor": [
+    "mecanique",
+    "reparation",
+    "diagnostic"
+   ],
+   "purpose": "garages: photo de compartiment moteur en fond, texte par-dessus",
+   "photo": "auto-01",
+   "source": "own",
+   "license": "own-work",
+   "photo_rule": "photo du commerce si elle existe, sinon la photo du métier"
+  },
+  {
+   "id": "photo-marbre",
+   "name": "Immobilier / café · panneau matière",
+   "layout": "I",
+   "palette": "ivoire",
+   "pattern": "none",
+   "serif": "playfair",
+   "sans": "montserrat",
+   "goodFor": [
+    "vente",
+    "gestion",
+    "syndic",
+    "cafe",
+    "restaurant"
+   ],
+   "purpose": "agences, cafés et restaurants: panneau photo latéral (matière), texte à gauche",
+   "photo": "marble-01",
+   "source": "own",
+   "license": "own-work",
+   "photo_rule": "photo du commerce si elle existe, sinon la photo du métier"
+  },
+  {
+   "id": "photo-cafe",
+   "name": "Café · bandeau photo, corps crème",
+   "layout": "M",
+   "palette": "copper",
+   "pattern": "none",
+   "serif": "playfair",
+   "sans": "inter",
+   "goodFor": [
+    "cafe",
+    "restaurant",
+    "snack"
+   ],
+   "purpose": "cafés et restaurants: photo en bandeau plein cadre, corps crème, texte brun",
+   "photo": "marble-01",
+   "source": "own",
+   "license": "own-work",
+   "photo_rule": "photo du commerce si elle existe, sinon la photo du métier"
+  },
+  {
+   "id": "photo-sport",
+   "name": "Sport · photo pleine largeur, accent dur",
+   "layout": "K",
+   "palette": "braise",
+   "pattern": "none",
+   "serif": "montserrat",
+   "sans": "montserrat",
+   "goodFor": [
+    "salle",
+    "club",
+    "studio"
+   ],
+   "purpose": "salles de sport: photo pleine largeur, barre d'accent dure, nom en capitales",
+   "photo": "auto-01",
+   "source": "own",
+   "license": "own-work",
+   "photo_rule": "photo du commerce si elle existe, sinon la photo du métier"
+  },
+  {
+   "id": "photo-auto",
+   "name": "Auto · panneau photo à gauche",
+   "layout": "N",
+   "palette": "acier",
+   "pattern": "none",
+   "serif": "playfair",
+   "sans": "inter",
+   "goodFor": [
+    "mecanique",
+    "reparation",
+    "diagnostic",
+    "autoecole",
+    "formation",
+    "moto"
+   ],
+   "purpose": "garages et auto-écoles: panneau photo vertical à gauche, texte à droite",
+   "photo": "auto-01",
+   "source": "own",
+   "license": "own-work",
+   "photo_rule": "photo du commerce si elle existe, sinon la photo du métier"
+  },
+  {
+   "id": "photo-immo",
+   "name": "Immobilier · page claire, navy",
+   "layout": "L",
+   "palette": "navy",
+   "pattern": "none",
+   "serif": "cormorant",
+   "sans": "montserrat",
+   "goodFor": [
+    "vente",
+    "gestion",
+    "syndic"
+   ],
+   "purpose": "agences immobilières: page claire, texte navy, photo rectangulaire",
+   "photo": "marble-01",
+   "source": "own",
+   "license": "own-work",
+   "photo_rule": "photo du commerce si elle existe, sinon la photo du métier"
   }
- ]
+ ],
+ "photos": [
+  {
+   "id": "dental-01",
+   "file": "photos/dental-01.jpg",
+   "trade": "dentaire",
+   "title": "Dentist (Unsplash)",
+   "author": "Daniel Frank (fr3nks)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Dentist_(Unsplash).jpg",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "réduite à 1800 px",
+   "people": "aucune personne identifiable"
+  },
+  {
+   "id": "auto-01",
+   "file": "photos/auto-01.jpg",
+   "trade": "garage",
+   "title": "Austin-Healey 100 (510 XVU) — engine",
+   "author": "Aethonatic",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Austin-Healey_100_(510_XVU)_-_engine_-_7_June_2026.jpg",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "réduite à 1800 px",
+   "people": "aucune personne identifiable"
+  },
+  {
+   "id": "marble-01",
+   "file": "photos/marble-01.jpg",
+   "trade": "matière",
+   "title": "Marble Top",
+   "author": "Ambadyanands",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Marble_Top.jpg",
+   "license": "CC0-1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "réduite à 1800 px",
+   "people": "sans objet (texture)"
+  }
+ ],
+ "labels": {
+  "beaute": "صالون تجميل",
+  "coiffure": "صالون حلاقة",
+  "academie": "أكاديمية تكوين",
+  "cabinet": "عيادة أسنان",
+  "centre": "مركز طب الأسنان",
+  "ortho": "تقويم الأسنان",
+  "cafe": "مقهى",
+  "restaurant": "مطعم",
+  "snack": "وجبات سريعة",
+  "salle": "قاعة رياضة",
+  "club": "نادي رياضي",
+  "studio": "ستوديو رياضة",
+  "autoecole": "مدرسة تعليم السياقة",
+  "formation": "تكوين السياقة",
+  "moto": "تكوين الدراجات",
+  "vente": "وكالة عقارية",
+  "gestion": "تدبير الكراء",
+  "syndic": "تسيير العمارات",
+  "mecanique": "ميكانيك السيارات",
+  "reparation": "إصلاح السيارات",
+  "diagnostic": "تشخيص السيارات"
+ }
 }

@@ -48,6 +48,30 @@
    "l": "#f4efe3",
    "d": "#8b8474",
    "rgb": "203,195,176"
+  },
+  "braise": {
+   "id": "braise",
+   "name": "Braise",
+   "b": "#d7ff3e",
+   "l": "#eaffb0",
+   "d": "#6b800f",
+   "rgb": "215,255,62"
+  },
+  "acier": {
+   "id": "acier",
+   "name": "Acier",
+   "b": "#8fb3dc",
+   "l": "#dbe7f5",
+   "d": "#3d5b80",
+   "rgb": "143,179,220"
+  },
+  "navy": {
+   "id": "navy",
+   "name": "Navy",
+   "b": "#1b2a4a",
+   "l": "#33456b",
+   "d": "#0f1a2e",
+   "rgb": "27,42,74"
   }
  }
 }
