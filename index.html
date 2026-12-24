@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f5f52">
 <title>40 مقاولة — فلايرز A5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--g:#0f5f52;--g2:#e8f1ef;--ink:#1c2430;--mut:#6b7785;--line:#dfe5e3;--bg:#f4f6f5;--card:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1005,8 +1008,123 @@ function rotate(list, k){
   return a.slice(m).concat(a.slice(0,m));
 }
 
-const fSerif = px => 'italic 700 '+px+'px Georgia,"Times New Roman",serif';
-const fSans  = (px,w) => (w||600)+' '+px+'px "Helvetica Neue",Arial,"Segoe UI",sans-serif';
+/* ---------- خزانة الفلاير: bibliothèque de gabarits (templates/) ---------- */
+const LIB = {ready:false, palettes:{}, patterns:{}, icons:{}, fonts:{}, templates:[]};
+const FONTS = {serif:'Playfair Display', sans:'Inter'};
+
+function drawIconPath(ctx,key,cx,cy,scale,color){
+  const d = LIB.icons[key]; if(!d) return;
+  const k = (200*(scale||1))/24;
+  ctx.save(); ctx.translate(cx,cy); ctx.scale(k,k); ctx.translate(-12,-12);
+  ctx.strokeStyle=color; ctx.fillStyle=color;
+  ctx.lineWidth=0.48; ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.stroke(new Path2D(d));
+  ctx.restore();
+}
+
+function drawPattern(ctx,id,acc){
+  const q = (LIB.patterns[id] && LIB.patterns[id].params) || {};
+  ctx.save(); ctx.strokeStyle=acc.b; ctx.fillStyle=acc.b;
+  ctx.globalAlpha = q.alpha || .1; ctx.lineWidth = q.width || 1.4;
+  if(id==='zellige8'){
+    const s = q.step || 150;
+    for(let row=0,y=-s; y<FH+s; y+=s, row++){
+      for(let x=-s; x<FW+s; x+=s){
+        const ox = x + (row%2 ? s/2 : 0);
+        for(const rot of [0, Math.PI/4]){
+          ctx.save(); ctx.translate(ox,y); ctx.rotate(rot);
+          ctx.strokeRect(-s*0.32, -s*0.32, s*0.64, s*0.64); ctx.restore();
+        }
+      }
+    }
+  } else if(id==='moucharabieh'){
+    const R = q.r || 78, h = R*Math.sqrt(3);
+    let row=0;
+    for(let y=-R; y<FH+2*R; y+=h, row++){
+      for(let x=-2*R; x<FW+2*R; x+=3*R){
+        const ox = x + (row%2 ? 1.5*R : 0);
+        ctx.beginPath();
+        for(let i=0;i<6;i++){ const a=Math.PI/3*i+Math.PI/6, px=ox+R*Math.cos(a), py=y+R*Math.sin(a);
+          i ? ctx.lineTo(px,py) : ctx.moveTo(px,py); }
+        ctx.closePath(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(ox,y,R*0.42,0,Math.PI*2); ctx.stroke();
+      }
+    }
+  } else if(id==='rays'){
+    const R = q.reach || 1180;
+    ctx.save();
+    ctx.beginPath(); ctx.moveTo(FW,0); ctx.arc(FW,0,R,Math.PI/2,Math.PI,false); ctx.closePath(); ctx.clip();
+    for(let i=0;i<=20;i++){
+      const a=(Math.PI/2)*(i/20);
+      ctx.beginPath(); ctx.moveTo(FW,0);
+      ctx.lineTo(FW-Math.cos(a)*R, Math.sin(a)*R); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(FW,0,R*0.52,0,Math.PI/2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(FW,0,R*0.78,0,Math.PI/2); ctx.stroke();
+    ctx.restore();
+  } else if(id==='dots'){
+    const s = q.step || 46, r = q.r || 2.2;
+    for(let y=s/2; y<FH; y+=s){
+      for(let x=(Math.round(y/s)%2?s/2:0)+s/2; x<FW; x+=s){
+        ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+      }
+    }
+  }
+  ctx.restore();
+}
+
+let FORCE_TPL = null;
+function templateFor(row){
+  if(FORCE_TPL) return FORCE_TPL;
+  if(!LIB.ready || !LIB.templates.length) return null;
+  const key = profileFor(row).key;
+  let cands = LIB.templates.filter(function(t){ return (t.goodFor||[]).indexOf(key)>=0; });
+  if(cands.length<2){
+    /* métier à gabarit unique: on élargit aux autres sous-types de la même catégorie */
+    const cat = SUBTYPES[row.cat], keys = [key];
+    if(cat) Object.keys(cat.sets).forEach(function(k){ if(keys.indexOf(k)<0) keys.push(k); });
+    LIB.templates.forEach(function(t){
+      if(cands.indexOf(t)>=0) return;
+      const g = t.goodFor||[];
+      for(const k of keys){ if(g.indexOf(k)>=0){ cands.push(t); return; } }
+    });
+  }
+  if(!cands.length) return null;
+  let ord = 0;
+  for(const r of ROWS){ if(r.n===row.n) break; if(profileFor(r).key===key) ord++; }
+  return cands[ord % cands.length];
+}
+
+(function loadLibrary(){
+  function get(p){ return fetch(p,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error(p); return r.json(); }); }
+  Promise.all(['templates/index.json','templates/icons.json','templates/palettes.json','templates/patterns.json'].map(get))
+  .then(function(res){
+    LIB.palettes = res[2].palettes || {};
+    const ic = res[1].icons || {};
+    LIB.icons = {}; Object.keys(ic).forEach(function(k){ LIB.icons[k] = ic[k].d || ic[k]; });
+    LIB.patterns = {}; (res[3].patterns||[]).forEach(function(p){ LIB.patterns[p.id] = p; });
+    LIB.fonts = res[0].fonts || {};
+    LIB.templates = res[0].templates || [];
+    LIB.ready = LIB.templates.length>0;
+    const t = new URLSearchParams(location.search).get('tpl');
+    if(t && LIB.ready){
+      const want = LIB.templates.filter(function(x){ return x.id===t; })[0];
+      if(want){
+        FORCE_TPL = want;
+        const row = ROWS.filter(function(r){ return (want.goodFor||[]).indexOf(profileFor(r).key)>=0; })[0] || ROWS[0];
+        openFlyer(row);
+      }
+    }
+    if(!ov.hidden && currentRow) drawFlyer(cv,currentRow);
+  })
+  .catch(function(){ LIB.ready = false; });
+})();
+if(document.fonts && document.fonts.ready){
+  document.fonts.ready.then(function(){ if(!ov.hidden && currentRow) drawFlyer(cv,currentRow); });
+}
+
+const fSerif = px => 'italic 700 '+px+'px "'+FONTS.serif+'",Georgia,"Times New Roman",serif';
+const fSans  = (px,w) => (w||600)+' '+px+'px "'+FONTS.sans+'","Helvetica Neue",Arial,"Segoe UI",sans-serif';
 const fAr    = (px,w) => (w||700)+' '+px+'px "Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif';
 
 function wrapLines(ctx,text,maxW){
@@ -1073,6 +1191,7 @@ function roundRect(ctx,x,y,w,h,r){
 }
 
 function drawIcon(ctx,key,cx,cy,scale,color){
+  if(LIB.icons[key]){ drawIconPath(ctx,key,cx,cy,scale,color); return; }
   ctx.save();
   ctx.translate(cx,cy);
   ctx.scale(scale||1,scale||1);
@@ -1532,15 +1651,85 @@ function layoutC(ctx,row,p,acc,photos){
   servicesRows(ctx,110,1400,top,1470,p.svc,acc,2,34,false);
 }
 
+function layoutE(ctx,row,p,acc,photos){
+  /* bandeau d'en-tete + prestations en cartes */
+  const bx0=90,bx1=1410,by0=170,by1=600;
+  const g=ctx.createLinearGradient(bx0,by0,bx1,by1);
+  g.addColorStop(0,'rgba('+acc.rgb+',.26)'); g.addColorStop(.55,'rgba('+acc.rgb+',.09)'); g.addColorStop(1,'rgba('+acc.rgb+',.20)');
+  ctx.fillStyle=g; ctx.fillRect(bx0,by0,bx1-bx0,by1-by0);
+  rule(ctx,bx0,by0,bx1,acc.b,.85,2.5); rule(ctx,bx0,by1,bx1,acc.b,.85,2.5);
+  ctx.fillStyle=acc.b;
+  diamond(ctx,bx0,by0,10); diamond(ctx,bx1,by0,10); diamond(ctx,bx0,by1,10); diamond(ctx,bx1,by1,10);
+  if(photos){ drawPhoto(ctx,photos.hero,240,385,98,acc); }
+  else { medallion(ctx,240,385,94,p.icon,acc,0.92); }
+  const tx0=452,tx1=1380,tcx=Math.round((tx0+tx1)/2);
+  eyebrow(ctx,tx0,tx1,268,p.fr.toUpperCase(),acc,22);
+  const nl=layoutText(ctx,row.short,tx1-tx0-20,78,42,fSerif,2);
+  ctx.fillStyle=CREAM; ctx.font=fSerif(nl.size); ctx.textAlign='center';
+  const lh=Math.round(nl.size*1.06);
+  const ny=Math.round(392-((nl.lines.length-1)*lh)/2);
+  nl.lines.forEach(function(ln,i){ ctx.fillText(ln,tcx,ny+i*lh); });
+
+  spaced(ctx,'NOS PRESTATIONS',750,668,20,7,acc.l,function(px){ return fSans(px,600); });
+  const list=(p.svc||[]).slice(0,6), cols=2, rows=Math.max(1,Math.ceil(list.length/cols));
+  const top=716, bottom=1452, gapX=24, cw=(1320-gapX)/2;
+  const rh=Math.min(210,(bottom-top)/rows);
+  list.forEach(function(t,i){
+    const col=Math.floor(i/rows), r=i%rows;
+    const x0=90+col*(cw+gapX), y0=top+r*rh, ch=rh-20;
+    ctx.save(); ctx.strokeStyle=acc.b; ctx.globalAlpha=.30; ctx.lineWidth=1.4;
+    roundRect(ctx,x0,y0,cw-14,ch,10); ctx.stroke(); ctx.restore();
+    ctx.textAlign='left'; ctx.textBaseline='middle';
+    ctx.font=fSans(34,500);
+    const label=ellipsize(ctx,t,cw-130);
+    ctx.fillStyle=acc.b; diamond(ctx,x0+40,y0+ch/2,9);
+    ctx.fillStyle=CREAM; ctx.fillText(label,x0+74,y0+ch/2);
+    ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  });
+}
+
+function layoutF(ctx,row,p,acc,photos){
+  /* colonne typographique a gauche, liste a droite */
+  vrule(ctx,726,150,1462,acc.b,.45,2);
+  ctx.fillStyle=acc.b; diamond(ctx,726,150,9); diamond(ctx,726,1462,9);
+  const lx0=90,lx1=676,lcx=Math.round((lx0+lx1)/2);
+  if(photos){ drawPhoto(ctx,photos.hero,lcx,430,150,acc); }
+  else { medallion(ctx,lcx,430,150,p.icon,acc,1.45); }
+  eyebrow(ctx,lx0,lx1,672,p.fr.toUpperCase(),acc,19);
+  const nl=layoutText(ctx,row.short,lx1-lx0-10,82,42,fSerif,3);
+  ctx.fillStyle=CREAM; ctx.font=fSerif(nl.size); ctx.textAlign='center';
+  const lh=Math.round(nl.size*1.06), ny=772;
+  nl.lines.forEach(function(ln,i){ ctx.fillText(ln,lcx,ny+i*lh); });
+  const bottomY=ny+(nl.lines.length-1)*lh;
+  rule(ctx,lx0+60,bottomY+58,lx1-60,bottomY+58,acc.b,.75,2);
+  ctx.fillStyle=acc.b; diamond(ctx,lcx,bottomY+58,10);
+  if(photos){
+    drawPhoto(ctx,photos.a,lcx-172,bottomY+262,72,acc);
+    drawPhoto(ctx,photos.b,lcx,bottomY+262,72,acc);
+    drawPhoto(ctx,photos.c,lcx+172,bottomY+262,72,acc);
+  } else {
+    rule(ctx,lx0+110,bottomY+214,lx1-110,bottomY+214,acc.b,.30,1.2);
+    for(let i=0;i<3;i++){ ctx.fillStyle=acc.b; diamond(ctx,lcx,bottomY+196+i*54,6+i*3); }
+    rule(ctx,lx0+110,bottomY+330,lx1-110,bottomY+330,acc.b,.30,1.2);
+  }
+  const tx0=790,tx1=1412,tcx=Math.round((tx0+tx1)/2);
+  spaced(ctx,'NOS PRESTATIONS',tcx,250,20,7,acc.l,function(px){ return fSans(px,600); });
+  rule(ctx,tx0+40,288,tx1-40,acc.b,.45,1.4);
+  servicesRows(ctx,tx0,tx1-10,336,1462,p.svc,acc,1,38,false);
+}
+
 function drawFlyer(cv,row){
   const p = profileFor(row);
-  const acc = accentOf(row.n);
-  const v = variantFor(row);
+  const tpl = templateFor(row);
+  const acc = (tpl && LIB.palettes[tpl.palette]) ? LIB.palettes[tpl.palette] : accentOf(row.n);
+  const v = tpl ? tpl.layout : variantFor(row);
+  if(tpl){ FONTS.serif = LIB.fonts[tpl.serif] || FONTS.serif; FONTS.sans = LIB.fonts[tpl.sans] || FONTS.sans; }
   cv.width=FW; cv.height=FH;
   const ctx = cv.getContext('2d');
   ctx.textAlign='center'; ctx.textBaseline='alphabetic';
   try{ ctx.direction='ltr'; }catch(e){}
   ground(ctx,acc);
+  if(tpl && LIB.patterns[tpl.pattern]) drawPattern(ctx,tpl.pattern,acc);
   frame(ctx,acc);
 
   let photos=null;
@@ -1553,10 +1742,12 @@ function drawFlyer(cv,row){
       photos={hero:set[hero], a:set[rot[0]], b:set[rot[1]], c:set[rot[2]]};
     }
   }
-  if(v===0) layoutA(ctx,row,p,acc,photos,false);
-  else if(v===1) layoutD(ctx,row,p,acc,photos);
-  else if(v===2) layoutB(ctx,row,p,acc,photos);
-  else layoutC(ctx,row,p,acc,photos);
+  if(v===0||v==='A') layoutA(ctx,row,p,acc,photos,false);
+  else if(v===1||v==='D') layoutD(ctx,row,p,acc,photos);
+  else if(v===2||v==='B') layoutB(ctx,row,p,acc,photos);
+  else if(v===3||v==='C') layoutC(ctx,row,p,acc,photos);
+  else if(v==='E') layoutE(ctx,row,p,acc,photos);
+  else layoutF(ctx,row,p,acc,photos);
 
   bottomBlock(ctx,row,acc);
   try{ ctx.direction='ltr'; }catch(e){}

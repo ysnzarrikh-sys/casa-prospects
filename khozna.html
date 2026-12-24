@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5f52">
+<title>خزانة الفلاير — نماذج جاهزة</title>
+<style>
+:root{--g:#0f5f52;--g2:#e8f1ef;--ink:#1c2430;--mut:#6b7785;--line:#dfe5e3;--bg:#f4f6f5;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:"Noto Sans Arabic",-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.6}
+header{background:var(--g);color:#fff;padding:14px}
+header h1{margin:0;font-size:18px}
+header p{margin:4px 0 0;font-size:13px;opacity:.9}
+main{padding:12px;max-width:760px;margin:0 auto}
+.lead{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;font-size:14px;margin-bottom:14px}
+.lead b{color:var(--g)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;display:block;background:#111}
+.card .body{padding:10px 12px 12px}
+.card h3{margin:0 0 4px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tag{font-size:11.5px;background:var(--g2);color:var(--g);border-radius:999px;padding:2px 9px}
+.p{font-size:13px;color:var(--mut);margin:4px 0 0}
+.open{margin-top:9px;display:block;text-align:center;background:var(--g);color:#fff;text-decoration:none;
+ border-radius:10px;padding:9px;font-weight:700;font-size:14px}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:12.5px;background:#eef2f1;border-radius:5px;padding:0 4px}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:right;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--g2);color:var(--g);font-size:12.5px}
+h2{font-size:16px;margin:22px 0 8px}
+.no{color:#8a2f22}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:18px 12px 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>خزانة الفلاير</h1>
+  <p>النماذج اللي كياخد منها مولّد الفلاير — كل نموذج و المصدر و الرخصة ديالو</p>
+</header>
+<main>
+  <div class="lead">
+    <b>كيفاش كتخدم:</b> صفحة <a href="./">لائحة المقاولات</a> كتحمّل <code>templates/index.json</code>، و كل مقاولة كتاخد النموذج المناسب لمجالها و لنوعها. إلا تحيّد ملف <code>templates/</code> الصفحة كتبقى خدّامة بالتصاميم الداخلية القديمة.
+    <br>باش تشوف نموذج بوحدو: <code>index.html?tpl=salon-or</code>.
+  </div>
+
+  <h2>النماذج (<span id="count">…</span>)</h2>
+  <div class="grid" id="grid"></div>
+
+  <h2>المصادر و الرخص</h2>
+  <table id="src"><thead><tr><th>المصدر</th><th>الرخصة</th><th>الاستعمال التجاري</th><th>شنو خدا منها</th></tr></thead><tbody></tbody></table>
+
+  <h2>مصادر ترفضنا</h2>
+  <table id="rej"><thead><tr><th>المصدر</th><th>علاش</th><th>النص</th></tr></thead><tbody></tbody></table>
+</main>
+<footer>خزانة الفلاير · <span id="upd"></span></footer>
+<script>
+const COMP={A:'panneau latéral + texte',B:'centré + médaillon',C:'photo en haut + bandeau',D:'colonne photo à droite',E:'bandeau + cartes',F:'colonne typographique + liste'};
+const SECT={coiffure:'حلاقة',beaute:'تجميل',academie:'تكوين',cabinet:'عيادة أسنان',centre:'مركز أسنان',ortho:'تقويم',cafe:'مقهى',snack:'سناك',restaurant:'مطعم',salle:'قاعة رياضة',club:'نادي',studio:'ستوديو',autoecole:'مدرسة سياقة',formation:'تكوين سياقة',moto:'دراجات',vente:'عقار بيع',gestion:'تدبير كراء',syndic:'سانديك',mecanique:'ميكانيك',reparation:'إصلاح',diagnostic:'تشخيص'};
+fetch('templates/index.json',{cache:'no-cache'}).then(r=>r.json()).then(function(L){
+  document.getElementById('count').textContent=L.templates.length;
+  document.getElementById('upd').textContent='آخر تحديث '+L.updated;
+  const g=document.getElementById('grid');
+  L.templates.forEach(function(t){
+    const d=document.createElement('div'); d.className='card';
+    const fit=(t.goodFor||[]).map(k=>SECT[k]||k).join(' · ');
+    d.innerHTML='<img loading="lazy" src="templates/previews/'+t.id+'.jpg" alt="">'+
+      '<div class="body"><h3>'+t.name+'</h3>'+
+      '<div class="tags"><span class="tag">'+COMP[t.layout]+'</span><span class="tag">'+t.palette+'</span><span class="tag">'+t.pattern+'</span></div>'+
+      '<div class="p">'+t.purpose+'</div>'+
+      '<div class="p">القطاعات: '+fit+'</div>'+
+      '<div class="p">المصدر: تصميم ديالنا (own work) — بلا قيود</div>'+
+      '<a class="open" href="./index.html?tpl='+t.id+'">شوف النموذج</a></div>';
+    g.appendChild(d);
+  });
+  const sb=document.querySelector('#src tbody');
+  (L.sources||[]).forEach(function(s){
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td><a href="'+s.url+'" target="_blank" rel="noopener">'+s.name+'</a><br><small>'+s.what_we_took.slice(0,90)+'…</small></td>'+
+      '<td>'+s.license.id+'<br><a href="'+s.license.url+'" target="_blank" rel="noopener"><small>النص</small></a></td>'+
+      '<td>'+(s.commercial_ok?'نعم':'لا')+(s.attribution_required?' · بشرط ذكر المصدر':' · بلا شرط ذكر')+'</td>'+
+      '<td><small>'+(s.note||'')+'</small></td>';
+    sb.appendChild(tr);
+  });
+  const rb=document.querySelector('#rej tbody');
+  (L.rejected_sources||[]).forEach(function(s){
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td>'+s.name+'</td><td class="no">'+s.reason+'</td><td><small>'+s.clause+'</small></td>';
+    rb.appendChild(tr);
+  });
+}).catch(function(e){
+  document.getElementById('grid').textContent='ما قدرتش نقرا templates/index.json — خاص الصفحة تكون محمّلة مع مجلد templates/.';
+});
+</script>
+</body>
+</html>
