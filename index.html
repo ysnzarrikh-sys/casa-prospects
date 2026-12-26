@@ -2483,7 +2483,7 @@ function renderDevis(r){
     '</div>'+
     '<div class="cols">'+
       '<div class="col"><div class="lbl">Prestataire</div>'+
-        '<div class="nm">Yacine</div>'+
+        '<div class="nm">'+esc(dinfo.name||'Yacine')+'</div>'+
         '<div class="small">Casablanca</div>'+
         '<div class="small">T&eacute;l. : '+field('tel')+'</div>'+
         '<div class="small">E-mail : '+field('mail','\u2026\u2026\u2026\u2026',1)+'</div>'+
@@ -2504,7 +2504,7 @@ function renderDevis(r){
     '</table>'+
     '<div class="cond">Validation de la maquette avant impression. Modalit&eacute;s de paiement : &agrave; convenir.</div>'+
     '<div class="sign"><div>Date</div><div>Bon pour accord &mdash; signature</div></div>'+
-    '<div class="dfoot"><span>Devis N&deg; '+dnum(r)+' &middot; '+ddate()+'</span><span>Yacine &middot; Casablanca</span></div>';
+    '<div class="dfoot"><span>Devis N&deg; '+dnum(r)+' &middot; '+ddate()+'</span><span>'+esc(dinfo.name||'Yacine')+' &middot; Casablanca</span></div>';
 }
 function openDevis(r){
   renderDevis(r);
@@ -2540,7 +2540,7 @@ function devisText(r){
   L.push('DEVIS N\u00B0 '+dnum(r));
   L.push('Casablanca, le '+ddate());
   L.push('');
-  L.push('Prestataire : Yacine, Casablanca');
+  L.push('Prestataire : '+(dinfo.name||'Yacine')+', Casablanca');
   L.push('T\u00E9l. : '+(dinfo.tel||'____________'));
   L.push('E-mail : '+(dinfo.mail||'____________'));
   if(dinfo.ice) L.push('ICE : '+dinfo.ice);
@@ -2575,6 +2575,87 @@ document.getElementById('dvcopy').onclick=function(){
     document.body.removeChild(ta);
   }
 };
+</script>
+
+<script>
+/* ---- بياناتك ف الدوفي: عمّر مرة وحدة، كتطلع ف كل دوفي ---- */
+(function(){
+  var st=document.createElement('style');
+  st.textContent = '#mibtn{display:block;width:calc(100% - 24px);max-width:556px;margin:10px auto 0;padding:9px 12px;border:1px dashed #b9b9b9;background:#fff;border-radius:10px;font:inherit;font-size:13px;color:#333;text-align:center;cursor:pointer}'
+   +'#mibtn b{color:#0a6b3d}'
+   +'#mi{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;z-index:80}'
+   +'#mi[hidden]{display:none}'
+   +'#mi .box{background:#fff;width:100%;max-width:580px;margin:0 auto;border-radius:14px 14px 0 0;padding:14px 14px 18px;direction:rtl}'
+   +'#mi h2{font-size:15px;margin:0 0 4px}'
+   +'#mi p{font-size:12px;color:#666;margin:0 0 10px;line-height:1.6}'
+   +'#mi label{display:block;font-size:12px;color:#444;margin:8px 0 4px}'
+   +'#mi input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit;font-size:14px;direction:ltr;text-align:left}'
+   +'#mi .row{display:flex;gap:8px;margin-top:14px}'
+   +'#mi button{flex:1;padding:11px;border-radius:9px;border:1px solid #ccc;background:#fff;font:inherit;font-size:14px;cursor:pointer}'
+   +'#mi button.main{background:#0a6b3d;color:#fff;border-color:#0a6b3d}'
+   +'@media print{#mibtn,#mi{display:none!important}}';
+  document.head.appendChild(st);
+
+  var btn=document.createElement('button');
+  btn.id='mibtn';
+  var list=document.getElementById('list');
+  list.parentNode.insertBefore(btn, list);
+
+  var mi=document.createElement('div');
+  mi.id='mi'; mi.hidden=true;
+  mi.innerHTML='<div class="box">'
+   +'<h2>بياناتك ف الدوفي</h2>'
+   +'<p>كتكتبهم مرة وحدة، كيتسجلو ف هاد التيليفون و كيبانو ف كل دوفي كتصاوب. الاسم و التيليفون هوما اللي خاصين.</p>'
+   +'<label>الاسم الكامل</label><input id="mi_name" placeholder="Yacine">'
+   +'<label>التيليفون</label><input id="mi_tel" inputmode="tel" placeholder="06 __ __ __ __">'
+   +'<label>الإيميل (اختياري)</label><input id="mi_mail" inputmode="email" placeholder="name@mail.com">'
+   +'<label>ICE (اختياري)</label><input id="mi_ice" inputmode="numeric" placeholder="ما كاينش">'
+   +'<div class="row"><button id="mi_cancel">سد</button><button id="mi_save" class="main">سجّل</button></div>'
+   +'</div>';
+  document.body.appendChild(mi);
+
+  function paint(){
+    var t=(dinfo.tel||'').trim(), n=(dinfo.name||'').trim();
+    btn.innerHTML = (t||n) ? ('بياناتك ف الدوفي: <b>'+ (n||'Yacine') + (t?(' · '+t):'') +'</b> — بدّلها') : '⚠ <b>عمّر بياناتك</b> باش الدوفي ما يطلعش بلا تيليفون';
+  }
+  function open(){
+    document.getElementById('mi_name').value=dinfo.name||'';
+    document.getElementById('mi_tel').value=dinfo.tel||'';
+    document.getElementById('mi_mail').value=dinfo.mail||'';
+    document.getElementById('mi_ice').value=dinfo.ice||'';
+    mi.hidden=false;
+  }
+  function close(){ mi.hidden=true; }
+  btn.onclick=open;
+  document.getElementById('mi_cancel').onclick=close;
+  mi.addEventListener('click',function(e){ if(e.target===mi) close(); });
+  document.getElementById('mi_save').onclick=function(){
+    var v=function(id){ return document.getElementById(id).value.trim(); };
+    dinfo.name=v('mi_name'); dinfo.tel=v('mi_tel'); dinfo.mail=v('mi_mail'); dinfo.ice=v('mi_ice');
+    dsave(dinfo); paint(); close();
+    var dv=document.getElementById('dv');
+    if(dv && !dv.hidden && drow) renderDevis(drow);
+  };
+  paint();
+
+  /* first devis of the session with no phone: open the setup instead of showing a blank */
+  var _open=openDevis;
+  window.openDevis=openDevis=function(r){
+    drow=r;
+    if(!(dinfo.tel||'').trim()){ open(); }
+    _open(r);
+  };
+  var hint=document.getElementById('dvhint');
+  var _rd=renderDevis;
+  window.renderDevis=renderDevis=function(r){
+    _rd(r);
+    if(!(dinfo.tel||'').trim()){
+      hint.innerHTML='⚠ التيليفون ديالك ما زال ما تعمّرش — الدوفي غادي يطلع بلا رقم. دوس على «بياناتك ف الدوفي» و عمّرو.';
+    } else {
+      hint.innerHTML='الخانات المقطّعة كتتعمر بيدك: عيّر على التيليفون و الإيميل و ICE، و كتبهم مرة وحدة، كيتسجلو ف هاد التيليفون و كيبانو ف كل دوفي.';
+    }
+  };
+})();
 </script>
 </body>
 </html>
