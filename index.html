@@ -2593,7 +2593,10 @@ document.getElementById('dvcopy').onclick=function(){
    +'#mi .row{display:flex;gap:8px;margin-top:14px}'
    +'#mi button{flex:1;padding:11px;border-radius:9px;border:1px solid #ccc;background:#fff;font:inherit;font-size:14px;cursor:pointer}'
    +'#mi button.main{background:#0a6b3d;color:#fff;border-color:#0a6b3d}'
-   +'@media print{#mibtn,#mi{display:none!important}}';
+   +'#mireq{margin:0 0 10px;padding:9px 10px;border-radius:8px;background:#fdecea;color:#8a1c1c;font-size:12.5px;line-height:1.65;font-weight:600}'
+   +'#mireq[hidden]{display:none}'
+   +'@media print{#mibtn,#mi{display:none!important}body.dv-print .df:empty:before{content:""}}'
+   +'body.dv-print .small:has(> .df:empty){display:none!important}';
   document.head.appendChild(st);
 
   var btn=document.createElement('button');
@@ -2606,6 +2609,7 @@ document.getElementById('dvcopy').onclick=function(){
   mi.innerHTML='<div class="box">'
    +'<h2>بياناتك ف الدوفي</h2>'
    +'<p>كتكتبهم مرة وحدة، كيتسجلو ف هاد التيليفون و كيبانو ف كل دوفي كتصاوب. الاسم و التيليفون هوما اللي خاصين.</p>'
+   +'<div id="mireq" hidden>التيليفون ضروري قبل ما يخرج الدوفي. إلا ما بغيتيش تحط رقم، كتب «-» باش يكون قرارك نتا.</div>'
    +'<label>الاسم الكامل</label><input id="mi_name" placeholder="Yacine">'
    +'<label>التيليفون</label><input id="mi_tel" inputmode="tel" placeholder="06 __ __ __ __">'
    +'<label>الإيميل (اختياري)</label><input id="mi_mail" inputmode="email" placeholder="name@mail.com">'
@@ -2619,6 +2623,7 @@ document.getElementById('dvcopy').onclick=function(){
     btn.innerHTML = (t||n) ? ('بياناتك ف الدوفي: <b>'+ (n||'Yacine') + (t?(' · '+t):'') +'</b> — بدّلها') : '⚠ <b>عمّر بياناتك</b> باش الدوفي ما يطلعش بلا تيليفون';
   }
   function open(){
+    var rq=document.getElementById('mireq'); if(rq) rq.hidden=true;
     document.getElementById('mi_name').value=dinfo.name||'';
     document.getElementById('mi_tel').value=dinfo.tel||'';
     document.getElementById('mi_mail').value=dinfo.mail||'';
@@ -2626,6 +2631,11 @@ document.getElementById('dvcopy').onclick=function(){
     mi.hidden=false;
   }
   function close(){ mi.hidden=true; }
+  function openReq(){
+    open();
+    var rq=document.getElementById('mireq'); if(rq) rq.hidden=false;
+    var t=document.getElementById('mi_tel'); if(t) setTimeout(function(){ t.focus(); },60);
+  }
   btn.onclick=open;
   document.getElementById('mi_cancel').onclick=close;
   mi.addEventListener('click',function(e){ if(e.target===mi) close(); });
@@ -2637,6 +2647,29 @@ document.getElementById('dvcopy').onclick=function(){
     if(dv && !dv.hidden && drow) renderDevis(drow);
   };
   paint();
+
+  function guard(el){
+    if(!el) return;
+    var fn=el.onclick;
+    el.onclick=function(ev){
+      if(!(dinfo.tel||'').trim()){
+        if(ev && ev.preventDefault) ev.preventDefault();
+        openReq();
+        return false;
+      }
+      return fn ? fn.call(this,ev) : undefined;
+    };
+  }
+  guard(document.getElementById('dvprint'));
+  guard(document.getElementById('dvcopy'));
+
+  if(window.devisText){
+    var _dt=window.devisText;
+    window.devisText=function(r){
+      return _dt(r).split('\n').map(function(l){ return l.replace(/_{3,}/g,'').replace(/\s+$/,''); })
+        .filter(function(l){ return !/^(T\u00E9l\.|E-mail)\s*:\s*$/.test(l); }).join('\n');
+    };
+  }
 
   /* first devis of the session with no phone: open the setup instead of showing a blank */
   var _open=openDevis;
@@ -2650,7 +2683,7 @@ document.getElementById('dvcopy').onclick=function(){
   window.renderDevis=renderDevis=function(r){
     _rd(r);
     if(!(dinfo.tel||'').trim()){
-      hint.innerHTML='⚠ التيليفون ديالك ما زال ما تعمّرش — الدوفي غادي يطلع بلا رقم. دوس على «بياناتك ف الدوفي» و عمّرو.';
+      hint.innerHTML='⚠ التيليفون ديالك ما زال ما تعمّرش — الطباعة و النسخ مسدودين حتى تعمّرو. دوس هنا و كتبو.';
     } else {
       hint.innerHTML='الخانات المقطّعة كتتعمر بيدك: عيّر على التيليفون و الإيميل و ICE، و كتبهم مرة وحدة، كيتسجلو ف هاد التيليفون و كيبانو ف كل دوفي.';
     }
