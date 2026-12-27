@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4efe7">
+<title>10 مقاولات فكازا — رسائل واتساب جاهزة</title>
+<meta name="description" content="عشر مقاولات صغيرة فكازا، كل واحدة بالرسالة ديالها: زر واتساب كيعمّر الرسالة، وأرقام أرضية بسكريبت مكالمة.">
+<style>
+:root{
+  --bg:#f4efe7; --card:#fffdf9; --ink:#1d1b18; --muted:#6b6259;
+  --line:#e4dbcd; --accent:#0f5132; --wa:#1faa54; --wa-dark:#128c40;
+  --soft:#f8f4ec;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,system-ui,-apple-system,sans-serif;
+  font-size:16px; line-height:1.7;
+}
+.wrap{max-width:720px; margin:0 auto; padding:20px 16px 56px}
+header.top{padding:8px 0 4px}
+.kicker{display:inline-block; font-size:12.5px; letter-spacing:.02em; color:var(--accent);
+  background:#e7efe6; border-radius:999px; padding:4px 11px; margin:0 0 12px}
+h1{font-size:26px; line-height:1.35; margin:0 0 10px; font-weight:700}
+.lead{margin:0 0 18px; color:#3f3a34; font-size:15.5px}
+.lead b{color:var(--accent)}
+.how{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 16px 6px; margin:0 0 14px}
+.how h2{font-size:16px; margin:0 0 10px}
+.how ol{margin:0; padding-inline-start:20px}
+.how li{margin:0 0 10px; font-size:14.5px; color:#332f2a}
+.note{background:#fdf4e3; border:1px solid #efdcb6; border-radius:14px; padding:12px 14px;
+  font-size:13.5px; color:#6a5325; margin:0 0 22px}
+.note b{color:#4d3a12}
+.list-head{display:flex; align-items:baseline; justify-content:space-between; margin:0 0 12px; gap:10px}
+.list-head h2{font-size:17px; margin:0}
+.list-head span{font-size:13px; color:var(--muted)}
+ol.cards{list-style:none; margin:0; padding:0; display:grid; gap:16px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px;
+  box-shadow:0 1px 2px rgba(29,27,24,.04)}
+.chead{display:flex; gap:11px; align-items:flex-start}
+.num{flex:0 0 auto; width:28px; height:28px; border-radius:9px; background:#e7efe6; color:var(--accent);
+  font-size:14px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:2px}
+.chead h3{margin:0; font-size:17.5px; line-height:1.4}
+.chead .meta{margin:2px 0 0; font-size:13.5px; color:var(--muted)}
+.tag{display:inline-block; font-size:11.5px; padding:2px 8px; border-radius:999px; margin-inline-start:6px;
+  vertical-align:middle; border:1px solid transparent; white-space:nowrap}
+.tag.wa{background:#e8f7ee; color:#12713a; border-color:#c9ecd8}
+.tag.call{background:#f0ece5; color:#5c5348; border-color:#e0d7c8}
+.phone{display:flex; align-items:center; gap:8px; margin:12px 0 0; font-size:14px; color:#332f2a}
+.phone .lbl{color:var(--muted); font-size:13px}
+.num-ltr{direction:ltr; unicode-bidi:isolate; font-variant-numeric:tabular-nums; letter-spacing:.01em}
+.why{margin:12px 0 0; font-size:14.5px; color:#332f2a}
+.why b{color:var(--ink)}
+.proof{margin:6px 0 0; font-size:13px; color:var(--muted)}
+.msg-lbl{margin:16px 0 6px; font-size:13px; color:var(--muted); display:flex; align-items:center; gap:6px}
+.msg-lbl::after{content:""; flex:1; height:1px; background:var(--line)}
+.msg{background:var(--soft); border:1px solid #ece4d6; border-radius:12px; padding:12px 13px;
+  font-size:14.5px; line-height:1.85; color:#26231f; white-space:pre-wrap; word-break:break-word;
+  -webkit-user-select:text; user-select:text}
+.actions{display:flex; flex-wrap:wrap; gap:9px; margin-top:12px}
+.btn{flex:1 1 auto; min-height:46px; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  padding:11px 16px; border-radius:12px; font-size:15px; font-weight:600; text-decoration:none;
+  border:1px solid transparent; cursor:pointer; font-family:inherit; line-height:1.2}
+.btn.wa{background:var(--wa); color:#fff}
+.btn.wa:active{background:var(--wa-dark)}
+.btn.call{background:var(--ink); color:#fff}
+.btn.copy{background:#fff; color:#3f3a34; border-color:#d9cfbe; flex:0 0 auto; min-width:132px}
+.btn.copy:active{background:#f2ece2}
+.btn .ic{font-size:16px; line-height:1}
+.done{background:#e8f7ee !important; color:#12713a !important; border-color:#c9ecd8 !important}
+footer{margin:28px 0 0; font-size:12.5px; color:var(--muted); line-height:1.8}
+footer p{margin:0 0 8px}
+@media (min-width:640px){
+  .wrap{padding:32px 24px 72px}
+  h1{font-size:30px}
+  .lead{font-size:16px}
+  ol.cards{gap:18px}
+  .card{padding:18px 20px}
+  .btn{flex:0 0 auto; min-width:170px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="kicker">عرض المحتوى · الدار البيضاء</p>
+    <h1>10 مقاولات فكازا واجدين للعرض</h1>
+    <p class="lead">كل مقاولة عندها الرسالة ديالها، جاهزة. اللي عندو واتساب: دوس وكتصيفط. اللي عندو رقم أرضي: عيّط وقرا السكريبت. العرض: <b>12 فيديو قصير + مقالين + نصوص المنشورات، ب 2,500 درهم فالشهر</b>.</p>
+  </header>
+
+  <section class="how">
+    <h2>كيفاش تستعملها</h2>
+    <ol>
+      <li><b>واتساب:</b> دوس «صيفط فواتساب» — واتساب كيتحل على الرقم والرسالة معمّرة. راجعها ودوس صيفط. ما كاين حتى شي حاجة تنسخ.</li>
+      <li><b>رقم أرضي:</b> دوس «اتصل»، والرسالة اللي تحت هي سكريبت المكالمة. ما كتحاولش تصيفط واتساب لرقم أرضي.</li>
+      <li><b>قبل ما تصيفط:</b> بدّل السمية إلا كان خاص، وبدّل الجملة الأولى إلا شفت الصفحة كتنشر كثر مما مكتوب هنا.</li>
+    </ol>
+  </section>
+
+  <p class="note"><b>قبل ما تصيفط:</b> التواريخ مأخوذة من مواقع كتعاود تنشر بوستات فيسبوك، وممكن تكون متأخرة على الصفحة الحقيقية. علاش كل رسالة كتقول «آخر حاجة بانت ليا» ماشي «آخر بوست عندك».</p>
+
+  <div class="list-head">
+    <h2>اللائحة</h2>
+    <span>10 مقاولات · 4 واتساب · 6 اتصال</span>
+  </div>
+
+  <ol class="cards">
+      <li class="card" id="p1">
+        <div class="chead">
+          <span class="num">1</span>
+          <div>
+            <h3>Mood Salon de coiffure</h3>
+            <p class="meta">صالون · شارع أبو المروني<span class="tag wa">واتساب</span></p>
+          </div>
+        </div>
+        <p class="phone"><span class="lbl">الهاتف</span><span class="num-ltr">06 11 96 74 26</span></p>
+        <p class="why"><b>علاش هو:</b> آخر بوست 27 نونبر 2026، واللي قبلو 26 يونيو. المحتوى تصاور ديال المنتوجات، ما كاين حتى فيديو.</p>
+        <p class="proof">التواريخ متحققة (مرآة عمومية للصفحة). «ما كاين فيديو» مستنتج.</p>
+        <div class="msg-lbl">الرسالة · كتتصيفط معمّرة فواتساب</div>
+        <div class="msg" id="msg-1" dir="rtl">السلام عليكم، أنا ياسين من الدار البيضاء. شفت صفحة Mood ففيسبوك: المحتوى كولو تصاور ديال المنتوجات، وما بانت ليا حتى فيديو ديال القصات اللي كديرو. أنا كنصاوب المحتوى للمقاولات: 12 فيديو قصير فالشهر + مقالين + نصوص المنشورات، ب 2,500 درهم فالشهر. واش نتا اللي كتسير الصالون؟ إلا بغيت نصيفط ليك 3 أفكار فيديو على Mood، بلا التزام.</div>
+        <div class="actions">
+          <a class="btn wa" href="https://wa.me/212611967426?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%8A%D8%A7%D8%B3%D9%8A%D9%86%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1.%20%D8%B4%D9%81%D8%AA%20%D8%B5%D9%81%D8%AD%D8%A9%20Mood%20%D9%81%D9%81%D9%8A%D8%B3%D8%A8%D9%88%D9%83%3A%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89%20%D9%83%D9%88%D9%84%D9%88%20%D8%AA%D8%B5%D8%A7%D9%88%D8%B1%20%D8%AF%D9%8A%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D9%88%D8%AC%D8%A7%D8%AA%D8%8C%20%D9%88%D9%85%D8%A7%20%D8%A8%D8%A7%D9%86%D8%AA%20%D9%84%D9%8A%D8%A7%20%D8%AD%D8%AA%D9%89%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%AF%D9%8A%D8%A7%D9%84%20%D8%A7%D9%84%D9%82%D8%B5%D8%A7%D8%AA%20%D8%A7%D9%84%D9%84%D9%8A%20%D9%83%D8%AF%D9%8A%D8%B1%D9%88.%20%D8%A3%D9%86%D8%A7%20%D9%83%D9%86%D8%B5%D8%A7%D9%88%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89%20%D9%84%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%84%D8%A7%D8%AA%3A%2012%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%82%D8%B5%D9%8A%D8%B1%20%D9%81%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%2B%20%D9%85%D9%82%D8%A7%D9%84%D9%8A%D9%86%20%2B%20%D9%86%D8%B5%D9%88%D8%B5%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D9%88%D8%B1%D8%A7%D8%AA%D8%8C%20%D8%A8%202%2C500%20%D8%AF%D8%B1%D9%87%D9%85%20%D9%81%D8%A7%D9%84%D8%B4%D9%87%D8%B1.%20%D9%88%D8%A7%D8%B4%20%D9%86%D8%AA%D8%A7%20%D8%A7%D9%84%D9%84%D9%8A%20%D9%83%D8%AA%D8%B3%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B5%D8%A7%D9%84%D9%88%D9%86%D8%9F%20%D8%A5%D9%84%D8%A7%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B5%D9%8A%D9%81%D8%B7%20%D9%84%D9%8A%D9%83%203%20%D8%A3%D9%81%D9%83%D8%A7%D8%B1%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%B9%D9%84%D9%89%20Mood%D8%8C%20%D8%A8%D9%84%D8%A7%20%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85." target="_blank" rel="noopener"><span class="ic">✆</span> صيفط فواتساب</a>
+          <button class="btn copy" type="button" data-target="msg-1">انسخ الرسالة</button>
+        </div>
+      </li>
+      <li class="card" id="p2">
+        <div class="chead">
+          <span class="num">2</span>
+          <div>
+            <h3>Spot Fitness</h3>
+            <p class="meta">قاعة رياضة · حي شريفة<span class="tag wa">واتساب</span></p>
+          </div>
+        </div>
+        <p class="phone"><span class="lbl">الهاتف</span><span class="num-ltr">06 22 85 27 78</span></p>
+        <p class="why"><b>علاش هو:</b> آخر بوستات 21 و5 نونبر 2026، وواحد منهم إعلان على 2 طابي للبيع. الصفحة كتستعمل للإعلانات ماشي للمحتوى.</p>
+        <p class="proof">متحقق: التواريخ ومحتوى البوستات.</p>
+        <div class="msg-lbl">الرسالة · كتتصيفط معمّرة فواتساب</div>
+        <div class="msg" id="msg-2" dir="rtl">السلام عليكم، أنا ياسين من الدار البيضاء. شفت صفحة Spot Fitness: آخر بوستات كانو إعلان على 2 طابي للبيع، وحسيت القاعة كتستعمل الصفحة للإعلانات ماشي للمحتوى. أنا كنصاوب المحتوى: 12 فيديو قصير فالشهر + مقالين + نصوص المنشورات، ب 2,500 درهم فالشهر. واش نتا اللي كتسير القاعة؟ إلا بغيت نصيفط ليك 3 أفكار فيديو على القاعة، بلا التزام.</div>
+        <div class="actions">
+          <a class="btn wa" href="https://wa.me/212622852778?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%8A%D8%A7%D8%B3%D9%8A%D9%86%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1.%20%D8%B4%D9%81%D8%AA%20%D8%B5%D9%81%D8%AD%D8%A9%20Spot%20Fitness%3A%20%D8%A2%D8%AE%D8%B1%20%D8%A8%D9%88%D8%B3%D8%AA%D8%A7%D8%AA%20%D9%83%D8%A7%D9%86%D9%88%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D8%B9%D9%84%D9%89%202%20%D8%B7%D8%A7%D8%A8%D9%8A%20%D9%84%D9%84%D8%A8%D9%8A%D8%B9%D8%8C%20%D9%88%D8%AD%D8%B3%D9%8A%D8%AA%20%D8%A7%D9%84%D9%82%D8%A7%D8%B9%D8%A9%20%D9%83%D8%AA%D8%B3%D8%AA%D8%B9%D9%85%D9%84%20%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9%20%D9%84%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA%20%D9%85%D8%A7%D8%B4%D9%8A%20%D9%84%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89.%20%D8%A3%D9%86%D8%A7%20%D9%83%D9%86%D8%B5%D8%A7%D9%88%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89%3A%2012%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%82%D8%B5%D9%8A%D8%B1%20%D9%81%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%2B%20%D9%85%D9%82%D8%A7%D9%84%D9%8A%D9%86%20%2B%20%D9%86%D8%B5%D9%88%D8%B5%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D9%88%D8%B1%D8%A7%D8%AA%D8%8C%20%D8%A8%202%2C500%20%D8%AF%D8%B1%D9%87%D9%85%20%D9%81%D8%A7%D9%84%D8%B4%D9%87%D8%B1.%20%D9%88%D8%A7%D8%B4%20%D9%86%D8%AA%D8%A7%20%D8%A7%D9%84%D9%84%D9%8A%20%D9%83%D8%AA%D8%B3%D9%8A%D8%B1%20%D8%A7%D9%84%D9%82%D8%A7%D8%B9%D8%A9%D8%9F%20%D8%A5%D9%84%D8%A7%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B5%D9%8A%D9%81%D8%B7%20%D9%84%D9%8A%D9%83%203%20%D8%A3%D9%81%D9%83%D8%A7%D8%B1%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%82%D8%A7%D8%B9%D8%A9%D8%8C%20%D8%A8%D9%84%D8%A7%20%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85." target="_blank" rel="noopener"><span class="ic">✆</span> صيفط فواتساب</a>
+          <button class="btn copy" type="button" data-target="msg-2">انسخ الرسالة</button>
+        </div>
+      </li>
+      <li class="card" id="p3">
+        <div class="chead">
+          <span class="num">3</span>
+          <div>
+            <h3>Floralia Twin Center</h3>
+            <p class="meta">صالون · توين سنتر<span class="tag wa">واتساب</span></p>
+          </div>
+        </div>
+        <p class="phone"><span class="lbl">الهاتف</span><span class="num-ltr">06 74 90 43 44</span></p>
+        <p class="why"><b>علاش هو:</b> آخر بوست 12 أكتوبر 2026، تصاور ديال القصات بلا حتى ريل ولا فيديو قصير.</p>
+        <p class="proof">التاريخ متحقق. «ما كاين فيديو» مستنتج.</p>
+        <div class="msg-lbl">الرسالة · كتتصيفط معمّرة فواتساب</div>
+        <div class="msg" id="msg-3" dir="rtl">السلام عليكم، أنا ياسين من الدار البيضاء. شفت صفحة Floralia فتوين سنتر: تصاور ديال القصات زوينة، ولكن ما كاين حتى ريل ولا فيديو قصير، وهادشي هو اللي كيجيب المشاهدات دابا. أنا كنصاوب المحتوى: 12 فيديو قصير فالشهر + مقالين + نصوص المنشورات، ب 2,500 درهم فالشهر. واش نتا اللي كتسير الصالون؟ إلا بغيت نصيفط ليك 3 أفكار فيديو، بلا التزام.</div>
+        <div class="actions">
+          <a class="btn wa" href="https://wa.me/212674904344?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%8A%D8%A7%D8%B3%D9%8A%D9%86%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1.%20%D8%B4%D9%81%D8%AA%20%D8%B5%D9%81%D8%AD%D8%A9%20Floralia%20%D9%81%D8%AA%D9%88%D9%8A%D9%86%20%D8%B3%D9%86%D8%AA%D8%B1%3A%20%D8%AA%D8%B5%D8%A7%D9%88%D8%B1%20%D8%AF%D9%8A%D8%A7%D9%84%20%D8%A7%D9%84%D9%82%D8%B5%D8%A7%D8%AA%20%D8%B2%D9%88%D9%8A%D9%86%D8%A9%D8%8C%20%D9%88%D9%84%D9%83%D9%86%20%D9%85%D8%A7%20%D9%83%D8%A7%D9%8A%D9%86%20%D8%AD%D8%AA%D9%89%20%D8%B1%D9%8A%D9%84%20%D9%88%D9%84%D8%A7%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%82%D8%B5%D9%8A%D8%B1%D8%8C%20%D9%88%D9%87%D8%A7%D8%AF%D8%B4%D9%8A%20%D9%87%D9%88%20%D8%A7%D9%84%D9%84%D9%8A%20%D9%83%D9%8A%D8%AC%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D9%87%D8%AF%D8%A7%D8%AA%20%D8%AF%D8%A7%D8%A8%D8%A7.%20%D8%A3%D9%86%D8%A7%20%D9%83%D9%86%D8%B5%D8%A7%D9%88%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89%3A%2012%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%82%D8%B5%D9%8A%D8%B1%20%D9%81%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%2B%20%D9%85%D9%82%D8%A7%D9%84%D9%8A%D9%86%20%2B%20%D9%86%D8%B5%D9%88%D8%B5%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D9%88%D8%B1%D8%A7%D8%AA%D8%8C%20%D8%A8%202%2C500%20%D8%AF%D8%B1%D9%87%D9%85%20%D9%81%D8%A7%D9%84%D8%B4%D9%87%D8%B1.%20%D9%88%D8%A7%D8%B4%20%D9%86%D8%AA%D8%A7%20%D8%A7%D9%84%D9%84%D9%8A%20%D9%83%D8%AA%D8%B3%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B5%D8%A7%D9%84%D9%88%D9%86%D8%9F%20%D8%A5%D9%84%D8%A7%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B5%D9%8A%D9%81%D8%B7%20%D9%84%D9%8A%D9%83%203%20%D8%A3%D9%81%D9%83%D8%A7%D8%B1%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C%20%D8%A8%D9%84%D8%A7%20%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85." target="_blank" rel="noopener"><span class="ic">✆</span> صيفط فواتساب</a>
+          <button class="btn copy" type="button" data-target="msg-3">انسخ الرسالة</button>
+        </div>
+      </li>
+      <li class="card" id="p4">
+        <div class="chead">
+          <span class="num">4</span>
+          <div>
+            <h3>ZS GYM</h3>
+            <p class="meta">قاعة رياضة · ابن تاشفين<span class="tag wa">واتساب</span></p>
+          </div>
+        </div>
+        <p class="phone"><span class="lbl">الهاتف</span><span class="num-ltr">06 70 73 16 12</span></p>
+        <p class="why"><b>علاش هو:</b> آخر بوست 27 ماي 2026، واللي قبلو 21 مارس: بجوج غير التهاني ديال العيد، ما بيناتهم والو.</p>
+        <p class="proof">متحقق: التواريخ ومحتوى البوستين.</p>
+        <div class="msg-lbl">الرسالة · كتتصيفط معمّرة فواتساب</div>
+        <div class="msg" id="msg-4" dir="rtl">السلام عليكم، أنا ياسين من الدار البيضاء. شفت صفحة ZS GYM: آخر بوستات غير التهاني ديال العيد، وما كاين حتى محتوى ديال التمارين ولا التحولات ديال الأعضاء، وهادشي بالضبط اللي كيجيب المشتركين. أنا كنصاوب المحتوى: 12 فيديو قصير فالشهر + مقالين + نصوص المنشورات، ب 2,500 درهم فالشهر. واش نتا اللي كتسير القاعة؟ إلا بغيت نصيفط ليك 3 أفكار فيديو، بلا التزام.</div>
+        <div class="actions">
+          <a class="btn wa" href="https://wa.me/212670731612?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%8A%D8%A7%D8%B3%D9%8A%D9%86%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1.%20%D8%B4%D9%81%D8%AA%20%D8%B5%D9%81%D8%AD%D8%A9%20ZS%20GYM%3A%20%D8%A2%D8%AE%D8%B1%20%D8%A8%D9%88%D8%B3%D8%AA%D8%A7%D8%AA%20%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D8%AA%D9%87%D8%A7%D9%86%D9%8A%20%D8%AF%D9%8A%D8%A7%D9%84%20%D8%A7%D9%84%D8%B9%D9%8A%D8%AF%D8%8C%20%D9%88%D9%85%D8%A7%20%D9%83%D8%A7%D9%8A%D9%86%20%D8%AD%D8%AA%D9%89%20%D9%85%D8%AD%D8%AA%D9%88%D9%89%20%D8%AF%D9%8A%D8%A7%D9%84%20%D8%A7%D9%84%D8%AA%D9%85%D8%A7%D8%B1%D9%8A%D9%86%20%D9%88%D9%84%D8%A7%20%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%84%D8%A7%D8%AA%20%D8%AF%D9%8A%D8%A7%D9%84%20%D8%A7%D9%84%D8%A3%D8%B9%D8%B6%D8%A7%D8%A1%D8%8C%20%D9%88%D9%87%D8%A7%D8%AF%D8%B4%D9%8A%20%D8%A8%D8%A7%D9%84%D8%B6%D8%A8%D8%B7%20%D8%A7%D9%84%D9%84%D9%8A%20%D9%83%D9%8A%D8%AC%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B4%D8%AA%D8%B1%D9%83%D9%8A%D9%86.%20%D8%A3%D9%86%D8%A7%20%D9%83%D9%86%D8%B5%D8%A7%D9%88%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89%3A%2012%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%82%D8%B5%D9%8A%D8%B1%20%D9%81%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%2B%20%D9%85%D9%82%D8%A7%D9%84%D9%8A%D9%86%20%2B%20%D9%86%D8%B5%D9%88%D8%B5%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D9%88%D8%B1%D8%A7%D8%AA%D8%8C%20%D8%A8%202%2C500%20%D8%AF%D8%B1%D9%87%D9%85%20%D9%81%D8%A7%D9%84%D8%B4%D9%87%D8%B1.%20%D9%88%D8%A7%D8%B4%20%D9%86%D8%AA%D8%A7%20%D8%A7%D9%84%D9%84%D9%8A%20%D9%83%D8%AA%D8%B3%D9%8A%D8%B1%20%D8%A7%D9%84%D9%82%D8%A7%D8%B9%D8%A9%D8%9F%20%D8%A5%D9%84%D8%A7%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B5%D9%8A%D9%81%D8%B7%20%D9%84%D9%8A%D9%83%203%20%D8%A3%D9%81%D9%83%D8%A7%D8%B1%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C%20%D8%A8%D9%84%D8%A7%20%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85." target="_blank" rel="noopener"><span class="ic">✆</span> صيفط فواتساب</a>
+          <button class="btn copy" type="button" data-target="msg-4">انسخ الرسالة</button>
+        </div>
+      </li>
+      <li class="card" id="p5">
+        <div class="chead">
+          <span class="num">5</span>
+          <div>
+            <h3>Khmissa Beauté (KHMISSA)</h3>
+            <p class="meta">صالون · زنقة الميموزا<span class="tag call">اتصال</span></p>
+          </div>
+        </div>
+        <p class="phone"><span class="lbl">الهاتف</span><span class="num-ltr">05 22 39 76 67</span></p>
+        <p class="why"><b>علاش هو:</b> 3 بوستات متتالية 5 و6 و7 أكتوبر 2026 ومن بعد سكات، وكولشي تصاور.</p>
+        <p class="proof">متحقق: التواريخ. الرقم أرضي، ما كيتصيفطش ليه واتساب.</p>
+        <div class="msg-lbl">سكريبت المكالمة · قراه فالتيليفون</div>
+        <div class="msg" id="msg-5" dir="rtl">السلام عليكم، أنا ياسين من الدار البيضاء. شفت صفحة Khmissa: 3 بوستات فأكتوبر ومن بعد سكات، وكولشي تصاور. أنا كنصاوب المحتوى للمقاولات: 12 فيديو قصير فالشهر + مقالين + نصوص المنشورات، ب 2,500 درهم فالشهر. واش نتا اللي كتسير الصالون؟ إلا بغيت نصيفط ليك 3 أفكار فيديو على الخدمات ديالكم، بلا التزام.</div>
+        <div class="actions">
+          <a class="btn call" href="tel:+212522397667"><span class="ic">☎</span> اتصل: <span class="num-ltr">05 22 39 76 67</span></a>
+          <button class="btn copy" type="button" data-target="msg-5">انسخ الرسالة</button>
+        </div>
+      </li>
+      <li class="card" id="p6">
+        <div class="chead">
+          <span class="num">6</span>
+          <div>
+            <h3>Monalisa Beauté (3 فروع)</h3>
+            <p class="meta">صالون · 2 مارس، تاشفين، القدس<span class="tag call">اتصال</span></p>
+          </div>
+        </div>
+        <p class="phone"><span class="lbl">الهاتف</span><span class="num-ltr">05 22 62 82 94</span></p>
+        <p class="why"><b>علاش هو:</b> الإنستغرام: 19,975 متابع ولكن 0.06% engagement، 11 لايك و3 كومنتير فالبوست فالمعدل.</p>
+        <p class="proof">متحقق: أرقام StarNgage. الرقم أرضي.</p>
+        <div class="msg-lbl">سكريبت المكالمة · قراه فالتيليفون</div>
+        <div class="msg" id="msg-6" dir="rtl">السلام عليكم، أنا ياسين من الدار البيضاء. شفت الإنستغرام ديال Monalisa: قريب 20 ألف متابع، ولكن المعدل 11 لايك فالبوست — المشكل ماشي الجمهور، المحتوى. أنا كنصاوب المحتوى: 12 فيديو قصير فالشهر + مقالين + نصوص المنشورات، ب 2,500 درهم فالشهر. واش نتا اللي كتسير الصالون؟ إلا بغيت نصيفط ليك 3 أفكار فيديو، بلا التزام.</div>
+        <div class="actions">
+          <a class="btn call" href="tel:+212522628294"><span class="ic">☎</span> اتصل: <span class="num-ltr">05 22 62 82 94</span></a>
+          <button class="btn copy" type="button" data-target="msg-6">انسخ الرسالة</button>
+        </div>
+      </li>
+      <li class="card" id="p7">
+        <div class="chead">
+          <span class="num">7</span>
+          <div>
+            <h3>Clinique Dentaire Ghandi</h3>
+            <p class="meta">عيادة أسنان · شارع غاندي<span class="tag call">اتصال</span></p>
+          </div>
+        </div>
+        <p class="phone"><span class="lbl">الهاتف</span><span class="num-ltr">05 22 98 33 33</span></p>
+        <p class="why"><b>علاش هو:</b> آخر بوست 14 أبريل 2026، واللي قبلو 14 شتنبر 2025. ما كاين حتى فيديو.</p>
+        <p class="proof">متحقق: التواريخ. «ما كاين فيديو» مستنتج. الرقم أرضي.</p>
+        <div class="msg-lbl">سكريبت المكالمة · قراه فالتيليفون</div>
+        <div class="msg" id="msg-7" dir="rtl">السلام عليكم، أنا ياسين من الدار البيضاء. شفت الصفحة ديال العيادة: آخر بوست فـأبريل، واللي قبلو فشتنبر 2025. أنا كنصاوب المحتوى للعيادات: 12 فيديو قصير فالشهر (نصائح، قبل/بعد، شرح العلاجات) + مقالين + نصوص المنشورات، ب 2,500 درهم فالشهر. واش نتا اللي كتسير العيادة؟ إلا بغيت نصيفط ليك 3 أفكار فيديو، بلا التزام.</div>
+        <div class="actions">
+          <a class="btn call" href="tel:+212522983333"><span class="ic">☎</span> اتصل: <span class="num-ltr">05 22 98 33 33</span></a>
+          <button class="btn copy" type="button" data-target="msg-7">انسخ الرسالة</button>
+        </div>
+      </li>
+      <li class="card" id="p8">
+        <div class="chead">
+          <span class="num">8</span>
+          <div>
+            <h3>Chbani Dental Clinic</h3>
+            <p class="meta">عيادة أسنان · شارع عبد المومن<span class="tag call">اتصال</span></p>
+          </div>
+        </div>
+        <p class="phone"><span class="lbl">الهاتف</span><span class="num-ltr">05 22 86 42 84</span></p>
+        <p class="why"><b>علاش هو:</b> آخر بوست 19 مارس 2026، غير تهنئة العيد.</p>
+        <p class="proof">متحقق: التاريخ ومحتوى البوست. الرقم أرضي.</p>
+        <div class="msg-lbl">سكريبت المكالمة · قراه فالتيليفون</div>
+        <div class="msg" id="msg-8" dir="rtl">السلام عليكم، أنا ياسين من الدار البيضاء. شفت صفحة Chbani: آخر بوست غير التهنئة ديال العيد فمارس. العيادة كتحتاج محتوى كيوصل للمرضى كل أسبوع، ماشي مرة فالعام. أنا كنصاوب: 12 فيديو قصير فالشهر + مقالين + نصوص المنشورات، ب 2,500 درهم فالشهر. واش نتا اللي كتسير العيادة؟ إلا بغيت نصيفط ليك 3 أفكار فيديو، بلا التزام.</div>
+        <div class="actions">
+          <a class="btn call" href="tel:+212522864284"><span class="ic">☎</span> اتصل: <span class="num-ltr">05 22 86 42 84</span></a>
+          <button class="btn copy" type="button" data-target="msg-8">انسخ الرسالة</button>
+        </div>
+      </li>
+      <li class="card" id="p9">
+        <div class="chead">
+          <span class="num">9</span>
+          <div>
+            <h3>Centre Dentaire 10 Mars</h3>
+            <p class="meta">عيادة أسنان · سيدي عثمان<span class="tag call">اتصال</span></p>
+          </div>
+        </div>
+        <p class="phone"><span class="lbl">الهاتف</span><span class="num-ltr">05 22 57 92 43</span></p>
+        <p class="why"><b>علاش هو:</b> آخر بوست 12 أكتوبر 2025، واللي قبلو 31 غشت 2025.</p>
+        <p class="proof">متحقق: التواريخ. الرقم أرضي.</p>
+        <div class="msg-lbl">سكريبت المكالمة · قراه فالتيليفون</div>
+        <div class="msg" id="msg-9" dir="rtl">السلام عليكم، أنا ياسين من الدار البيضاء. شفت الصفحة: آخر بوست أكتوبر 2025. أنا كنصاوب المحتوى للعيادات: 12 فيديو قصير فالشهر + مقالين + نصوص المنشورات، ب 2,500 درهم فالشهر. واش نتا اللي كتسير العيادة؟ إلا بغيت نصيفط ليك 3 أفكار فيديو، بلا التزام.</div>
+        <div class="actions">
+          <a class="btn call" href="tel:+212522579243"><span class="ic">☎</span> اتصل: <span class="num-ltr">05 22 57 92 43</span></a>
+          <button class="btn copy" type="button" data-target="msg-9">انسخ الرسالة</button>
+        </div>
+      </li>
+      <li class="card" id="p10">
+        <div class="chead">
+          <span class="num">10</span>
+          <div>
+            <h3>Fitness Goals</h3>
+            <p class="meta">قاعة رياضة · عين الشق<span class="tag call">اتصال</span></p>
+          </div>
+        </div>
+        <p class="phone"><span class="lbl">الهاتف</span><span class="num-ltr">05 22 87 39 09</span></p>
+        <p class="why"><b>علاش هو:</b> آخر بوست 20 أكتوبر 2025، كان على مسابقة نقصان الوزن — وهاد النوع ديال المحتوى كيجيب المشتركين.</p>
+        <p class="proof">متحقق: التاريخ ومحتوى البوست. الرقم أرضي.</p>
+        <div class="msg-lbl">سكريبت المكالمة · قراه فالتيليفون</div>
+        <div class="msg" id="msg-10" dir="rtl">السلام عليكم، أنا ياسين من الدار البيضاء. شفت الصفحة: آخر بوست أكتوبر 2025، كان على مسابقة نقصان الوزن — وهاد النوع ديال المحتوى كيجيب المشتركين. أنا كنصاوب: 12 فيديو قصير فالشهر + مقالين + نصوص المنشورات، ب 2,500 درهم فالشهر. واش نتا اللي كتسير القاعة؟ إلا بغيت نصيفط ليك 3 أفكار فيديو، بلا التزام.</div>
+        <div class="actions">
+          <a class="btn call" href="tel:+212522873909"><span class="ic">☎</span> اتصل: <span class="num-ltr">05 22 87 39 09</span></a>
+          <button class="btn copy" type="button" data-target="msg-10">انسخ الرسالة</button>
+        </div>
+      </li>
+  </ol>
+
+  <footer>
+    <p>كلشي من أدلة عمومية: صفحات فيسبوك المنشورة فمواقع المرايا، وStarNgage على إنستغرام. حتى شي رسالة ما تصيفطات من هنا — نتا اللي كتصيفط.</p>
+    <p>الأرقام كيفما هي منشورة فالأنترنت. إلا شي رقم ما بقاش خدام، سير للصفحة ديالهم.</p>
+  </footer>
+</div>
+<script>
+(function(){
+  function flash(btn){
+    var old = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', old);
+    btn.classList.add('done');
+    btn.textContent = 'تنسخات ✓';
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent = old; }, 1800);
+  }
+  function fallback(text, btn){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok=false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok=false; }
+    document.body.removeChild(ta);
+    if(ok){ flash(btn); return; }
+    var r=document.createRange(); r.selectNodeContents(document.getElementById(btn.getAttribute('data-target')));
+    var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    btn.classList.add('done'); btn.textContent='تحددات · دوس انسخ';
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=btn.getAttribute('data-label')||'انسخ الرسالة'; }, 2600);
+  }
+  document.addEventListener('click', function(ev){
+    var btn = ev.target.closest('.copy');
+    if(!btn) return;
+    var box = document.getElementById(btn.getAttribute('data-target'));
+    if(!box) return;
+    var text = box.textContent;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ flash(btn); }, function(){ fallback(text, btn); });
+    } else {
+      fallback(text, btn);
+    }
+  });
+})();
+</script>
+</body>
+</html>
