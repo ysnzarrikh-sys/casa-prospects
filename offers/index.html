@@ -38,7 +38,21 @@ h1{font-size:26px; line-height:1.35; margin:0 0 10px; font-weight:700}
 .list-head span{font-size:13px; color:var(--muted)}
 ol.cards{list-style:none; margin:0; padding:0; display:grid; gap:16px}
 .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px;
-  box-shadow:0 1px 2px rgba(29,27,24,.04)}
+  box-shadow:0 1px 2px rgba(29,27,24,.04); transition:background .18s, border-color .18s}
+.card.sent{background:#eef7f0; border-color:#bfe3cb}
+.card.sent .msg{background:#e7f3ea; border-color:#cfe7d6}
+.card.sent h3{color:#3a5a45}
+.card.sent .num{background:#cfe7d6; color:#0f5132}
+.sentmark{display:none; font-size:13px; color:#12713a; font-weight:700}
+.card.sent .sentmark{display:inline}
+.bar{position:sticky; top:0; z-index:20; margin:0 -16px 14px; padding:9px 16px;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  background:rgba(244,239,231,.97); border-bottom:1px solid var(--line)}
+.bar .count{font-size:14px; font-weight:600; color:#332f2a}
+.bar .count b{color:var(--accent); font-size:17px; font-variant-numeric:tabular-nums}
+.bar .reset{font-size:12.5px; color:#6b6259; background:#fff; border:1px solid #d9cfbe;
+  border-radius:999px; padding:6px 13px; cursor:pointer; font-family:inherit; line-height:1.2}
+.bar .reset.armed{background:#fdecec; border-color:#f0c9c9; color:#9b2c2c}
 .chead{display:flex; gap:11px; align-items:flex-start}
 .num{flex:0 0 auto; width:28px; height:28px; border-radius:9px; background:#e7efe6; color:var(--accent);
   font-size:14px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:2px}
@@ -59,14 +73,17 @@ ol.cards{list-style:none; margin:0; padding:0; display:grid; gap:16px}
 .msg{background:var(--soft); border:1px solid #ece4d6; border-radius:12px; padding:12px 13px;
   font-size:14.5px; line-height:1.85; color:#26231f; white-space:pre-wrap; word-break:break-word;
   -webkit-user-select:text; user-select:text}
-.actions{display:flex; flex-wrap:wrap; gap:9px; margin-top:12px}
+.actions{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:12px}
+.actions .btn.wa,.actions .btn.call{grid-column:1 / -1}
 .btn{flex:1 1 auto; min-height:46px; display:inline-flex; align-items:center; justify-content:center; gap:7px;
   padding:11px 16px; border-radius:12px; font-size:15px; font-weight:600; text-decoration:none;
   border:1px solid transparent; cursor:pointer; font-family:inherit; line-height:1.2}
 .btn.wa{background:var(--wa); color:#fff}
 .btn.wa:active{background:var(--wa-dark)}
 .btn.call{background:var(--ink); color:#fff}
-.btn.copy{background:#fff; color:#3f3a34; border-color:#d9cfbe; flex:0 0 auto; min-width:132px}
+.btn.copy{background:#fff; color:#3f3a34; border-color:#d9cfbe}
+.btn.mark{background:#fff; color:#3f3a34; border-color:#d9cfbe}
+.card.sent .btn.mark{background:#e3f2e8; color:#12713a; border-color:#bfe3cb}
 .btn.copy:active{background:#f2ece2}
 .btn .ic{font-size:16px; line-height:1}
 .done{background:#e8f7ee !important; color:#12713a !important; border-color:#c9ecd8 !important}
@@ -74,11 +91,13 @@ footer{margin:28px 0 0; font-size:12.5px; color:var(--muted); line-height:1.8}
 footer p{margin:0 0 8px}
 @media (min-width:640px){
   .wrap{padding:32px 24px 72px}
+  .bar{margin:0 -24px 16px; padding:10px 24px}
   h1{font-size:30px}
   .lead{font-size:16px}
   ol.cards{gap:18px}
   .card{padding:18px 20px}
-  .btn{flex:0 0 auto; min-width:170px}
+  .actions{grid-template-columns:1fr 1fr}
+  .btn{min-height:48px}
 }
 </style>
 </head>
@@ -89,6 +108,11 @@ footer p{margin:0 0 8px}
     <h1>10 مقاولات فكازا واجدين للعرض</h1>
     <p class="lead">كل مقاولة عندها الرسالة ديالها، جاهزة. اللي عندو واتساب: دوس وكتصيفط. اللي عندو رقم أرضي: عيّط وقرا السكريبت. العرض: <b>12 فيديو قصير + مقالين + نصوص المنشورات، ب 2,500 درهم فالشهر</b>.</p>
   </header>
+
+  <div class="bar">
+    <span class="count">صيفطتي <b id="count-n">0</b> من 10</span>
+    <button class="reset" type="button" id="reset">ريسيت</button>
+  </div>
 
   <section class="how">
     <h2>كيفاش تستعملها</h2>
@@ -107,11 +131,11 @@ footer p{margin:0 0 8px}
   </div>
 
   <ol class="cards">
-      <li class="card" id="p1">
+      <li class="card" id="p1" data-id="p1">
         <div class="chead">
           <span class="num">1</span>
           <div>
-            <h3>Mood Salon de coiffure</h3>
+            <h3>Mood Salon de coiffure <span class="sentmark" aria-hidden="true">✓ تصيفطات</span></h3>
             <p class="meta">صالون · شارع أبو المروني<span class="tag wa">واتساب</span></p>
           </div>
         </div>
@@ -123,13 +147,14 @@ footer p{margin:0 0 8px}
         <div class="actions">
           <a class="btn wa" href="https://wa.me/212611967426?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%8A%D8%A7%D8%B3%D9%8A%D9%86%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1.%20%D8%B4%D9%81%D8%AA%20%D8%B5%D9%81%D8%AD%D8%A9%20Mood%20%D9%81%D9%81%D9%8A%D8%B3%D8%A8%D9%88%D9%83%3A%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89%20%D9%83%D9%88%D9%84%D9%88%20%D8%AA%D8%B5%D8%A7%D9%88%D8%B1%20%D8%AF%D9%8A%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D9%88%D8%AC%D8%A7%D8%AA%D8%8C%20%D9%88%D9%85%D8%A7%20%D8%A8%D8%A7%D9%86%D8%AA%20%D9%84%D9%8A%D8%A7%20%D8%AD%D8%AA%D9%89%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%AF%D9%8A%D8%A7%D9%84%20%D8%A7%D9%84%D9%82%D8%B5%D8%A7%D8%AA%20%D8%A7%D9%84%D9%84%D9%8A%20%D9%83%D8%AF%D9%8A%D8%B1%D9%88.%20%D8%A3%D9%86%D8%A7%20%D9%83%D9%86%D8%B5%D8%A7%D9%88%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89%20%D9%84%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%84%D8%A7%D8%AA%3A%2012%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%82%D8%B5%D9%8A%D8%B1%20%D9%81%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%2B%20%D9%85%D9%82%D8%A7%D9%84%D9%8A%D9%86%20%2B%20%D9%86%D8%B5%D9%88%D8%B5%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D9%88%D8%B1%D8%A7%D8%AA%D8%8C%20%D8%A8%202%2C500%20%D8%AF%D8%B1%D9%87%D9%85%20%D9%81%D8%A7%D9%84%D8%B4%D9%87%D8%B1.%20%D9%88%D8%A7%D8%B4%20%D9%86%D8%AA%D8%A7%20%D8%A7%D9%84%D9%84%D9%8A%20%D9%83%D8%AA%D8%B3%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B5%D8%A7%D9%84%D9%88%D9%86%D8%9F%20%D8%A5%D9%84%D8%A7%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B5%D9%8A%D9%81%D8%B7%20%D9%84%D9%8A%D9%83%203%20%D8%A3%D9%81%D9%83%D8%A7%D8%B1%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%B9%D9%84%D9%89%20Mood%D8%8C%20%D8%A8%D9%84%D8%A7%20%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85." target="_blank" rel="noopener"><span class="ic">✆</span> صيفط فواتساب</a>
           <button class="btn copy" type="button" data-target="msg-1">انسخ الرسالة</button>
+          <button class="btn mark" type="button" aria-pressed="false">✓ تصيفطات</button>
         </div>
       </li>
-      <li class="card" id="p2">
+      <li class="card" id="p2" data-id="p2">
         <div class="chead">
           <span class="num">2</span>
           <div>
-            <h3>Spot Fitness</h3>
+            <h3>Spot Fitness <span class="sentmark" aria-hidden="true">✓ تصيفطات</span></h3>
             <p class="meta">قاعة رياضة · حي شريفة<span class="tag wa">واتساب</span></p>
           </div>
         </div>
@@ -141,13 +166,14 @@ footer p{margin:0 0 8px}
         <div class="actions">
           <a class="btn wa" href="https://wa.me/212622852778?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%8A%D8%A7%D8%B3%D9%8A%D9%86%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1.%20%D8%B4%D9%81%D8%AA%20%D8%B5%D9%81%D8%AD%D8%A9%20Spot%20Fitness%3A%20%D8%A2%D8%AE%D8%B1%20%D8%A8%D9%88%D8%B3%D8%AA%D8%A7%D8%AA%20%D9%83%D8%A7%D9%86%D9%88%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D8%B9%D9%84%D9%89%202%20%D8%B7%D8%A7%D8%A8%D9%8A%20%D9%84%D9%84%D8%A8%D9%8A%D8%B9%D8%8C%20%D9%88%D8%AD%D8%B3%D9%8A%D8%AA%20%D8%A7%D9%84%D9%82%D8%A7%D8%B9%D8%A9%20%D9%83%D8%AA%D8%B3%D8%AA%D8%B9%D9%85%D9%84%20%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9%20%D9%84%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA%20%D9%85%D8%A7%D8%B4%D9%8A%20%D9%84%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89.%20%D8%A3%D9%86%D8%A7%20%D9%83%D9%86%D8%B5%D8%A7%D9%88%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89%3A%2012%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%82%D8%B5%D9%8A%D8%B1%20%D9%81%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%2B%20%D9%85%D9%82%D8%A7%D9%84%D9%8A%D9%86%20%2B%20%D9%86%D8%B5%D9%88%D8%B5%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D9%88%D8%B1%D8%A7%D8%AA%D8%8C%20%D8%A8%202%2C500%20%D8%AF%D8%B1%D9%87%D9%85%20%D9%81%D8%A7%D9%84%D8%B4%D9%87%D8%B1.%20%D9%88%D8%A7%D8%B4%20%D9%86%D8%AA%D8%A7%20%D8%A7%D9%84%D9%84%D9%8A%20%D9%83%D8%AA%D8%B3%D9%8A%D8%B1%20%D8%A7%D9%84%D9%82%D8%A7%D8%B9%D8%A9%D8%9F%20%D8%A5%D9%84%D8%A7%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B5%D9%8A%D9%81%D8%B7%20%D9%84%D9%8A%D9%83%203%20%D8%A3%D9%81%D9%83%D8%A7%D8%B1%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%82%D8%A7%D8%B9%D8%A9%D8%8C%20%D8%A8%D9%84%D8%A7%20%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85." target="_blank" rel="noopener"><span class="ic">✆</span> صيفط فواتساب</a>
           <button class="btn copy" type="button" data-target="msg-2">انسخ الرسالة</button>
+          <button class="btn mark" type="button" aria-pressed="false">✓ تصيفطات</button>
         </div>
       </li>
-      <li class="card" id="p3">
+      <li class="card" id="p3" data-id="p3">
         <div class="chead">
           <span class="num">3</span>
           <div>
-            <h3>Floralia Twin Center</h3>
+            <h3>Floralia Twin Center <span class="sentmark" aria-hidden="true">✓ تصيفطات</span></h3>
             <p class="meta">صالون · توين سنتر<span class="tag wa">واتساب</span></p>
           </div>
         </div>
@@ -159,13 +185,14 @@ footer p{margin:0 0 8px}
         <div class="actions">
           <a class="btn wa" href="https://wa.me/212674904344?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%8A%D8%A7%D8%B3%D9%8A%D9%86%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1.%20%D8%B4%D9%81%D8%AA%20%D8%B5%D9%81%D8%AD%D8%A9%20Floralia%20%D9%81%D8%AA%D9%88%D9%8A%D9%86%20%D8%B3%D9%86%D8%AA%D8%B1%3A%20%D8%AA%D8%B5%D8%A7%D9%88%D8%B1%20%D8%AF%D9%8A%D8%A7%D9%84%20%D8%A7%D9%84%D9%82%D8%B5%D8%A7%D8%AA%20%D8%B2%D9%88%D9%8A%D9%86%D8%A9%D8%8C%20%D9%88%D9%84%D9%83%D9%86%20%D9%85%D8%A7%20%D9%83%D8%A7%D9%8A%D9%86%20%D8%AD%D8%AA%D9%89%20%D8%B1%D9%8A%D9%84%20%D9%88%D9%84%D8%A7%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%82%D8%B5%D9%8A%D8%B1%D8%8C%20%D9%88%D9%87%D8%A7%D8%AF%D8%B4%D9%8A%20%D9%87%D9%88%20%D8%A7%D9%84%D9%84%D9%8A%20%D9%83%D9%8A%D8%AC%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D9%87%D8%AF%D8%A7%D8%AA%20%D8%AF%D8%A7%D8%A8%D8%A7.%20%D8%A3%D9%86%D8%A7%20%D9%83%D9%86%D8%B5%D8%A7%D9%88%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89%3A%2012%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%82%D8%B5%D9%8A%D8%B1%20%D9%81%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%2B%20%D9%85%D9%82%D8%A7%D9%84%D9%8A%D9%86%20%2B%20%D9%86%D8%B5%D9%88%D8%B5%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D9%88%D8%B1%D8%A7%D8%AA%D8%8C%20%D8%A8%202%2C500%20%D8%AF%D8%B1%D9%87%D9%85%20%D9%81%D8%A7%D9%84%D8%B4%D9%87%D8%B1.%20%D9%88%D8%A7%D8%B4%20%D9%86%D8%AA%D8%A7%20%D8%A7%D9%84%D9%84%D9%8A%20%D9%83%D8%AA%D8%B3%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B5%D8%A7%D9%84%D9%88%D9%86%D8%9F%20%D8%A5%D9%84%D8%A7%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B5%D9%8A%D9%81%D8%B7%20%D9%84%D9%8A%D9%83%203%20%D8%A3%D9%81%D9%83%D8%A7%D8%B1%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C%20%D8%A8%D9%84%D8%A7%20%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85." target="_blank" rel="noopener"><span class="ic">✆</span> صيفط فواتساب</a>
           <button class="btn copy" type="button" data-target="msg-3">انسخ الرسالة</button>
+          <button class="btn mark" type="button" aria-pressed="false">✓ تصيفطات</button>
         </div>
       </li>
-      <li class="card" id="p4">
+      <li class="card" id="p4" data-id="p4">
         <div class="chead">
           <span class="num">4</span>
           <div>
-            <h3>ZS GYM</h3>
+            <h3>ZS GYM <span class="sentmark" aria-hidden="true">✓ تصيفطات</span></h3>
             <p class="meta">قاعة رياضة · ابن تاشفين<span class="tag wa">واتساب</span></p>
           </div>
         </div>
@@ -177,13 +204,14 @@ footer p{margin:0 0 8px}
         <div class="actions">
           <a class="btn wa" href="https://wa.me/212670731612?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%8A%D8%A7%D8%B3%D9%8A%D9%86%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1.%20%D8%B4%D9%81%D8%AA%20%D8%B5%D9%81%D8%AD%D8%A9%20ZS%20GYM%3A%20%D8%A2%D8%AE%D8%B1%20%D8%A8%D9%88%D8%B3%D8%AA%D8%A7%D8%AA%20%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D8%AA%D9%87%D8%A7%D9%86%D9%8A%20%D8%AF%D9%8A%D8%A7%D9%84%20%D8%A7%D9%84%D8%B9%D9%8A%D8%AF%D8%8C%20%D9%88%D9%85%D8%A7%20%D9%83%D8%A7%D9%8A%D9%86%20%D8%AD%D8%AA%D9%89%20%D9%85%D8%AD%D8%AA%D9%88%D9%89%20%D8%AF%D9%8A%D8%A7%D9%84%20%D8%A7%D9%84%D8%AA%D9%85%D8%A7%D8%B1%D9%8A%D9%86%20%D9%88%D9%84%D8%A7%20%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%84%D8%A7%D8%AA%20%D8%AF%D9%8A%D8%A7%D9%84%20%D8%A7%D9%84%D8%A3%D8%B9%D8%B6%D8%A7%D8%A1%D8%8C%20%D9%88%D9%87%D8%A7%D8%AF%D8%B4%D9%8A%20%D8%A8%D8%A7%D9%84%D8%B6%D8%A8%D8%B7%20%D8%A7%D9%84%D9%84%D9%8A%20%D9%83%D9%8A%D8%AC%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%B4%D8%AA%D8%B1%D9%83%D9%8A%D9%86.%20%D8%A3%D9%86%D8%A7%20%D9%83%D9%86%D8%B5%D8%A7%D9%88%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89%3A%2012%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%82%D8%B5%D9%8A%D8%B1%20%D9%81%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%2B%20%D9%85%D9%82%D8%A7%D9%84%D9%8A%D9%86%20%2B%20%D9%86%D8%B5%D9%88%D8%B5%20%D8%A7%D9%84%D9%85%D9%86%D8%B4%D9%88%D8%B1%D8%A7%D8%AA%D8%8C%20%D8%A8%202%2C500%20%D8%AF%D8%B1%D9%87%D9%85%20%D9%81%D8%A7%D9%84%D8%B4%D9%87%D8%B1.%20%D9%88%D8%A7%D8%B4%20%D9%86%D8%AA%D8%A7%20%D8%A7%D9%84%D9%84%D9%8A%20%D9%83%D8%AA%D8%B3%D9%8A%D8%B1%20%D8%A7%D9%84%D9%82%D8%A7%D8%B9%D8%A9%D8%9F%20%D8%A5%D9%84%D8%A7%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B5%D9%8A%D9%81%D8%B7%20%D9%84%D9%8A%D9%83%203%20%D8%A3%D9%81%D9%83%D8%A7%D8%B1%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C%20%D8%A8%D9%84%D8%A7%20%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85." target="_blank" rel="noopener"><span class="ic">✆</span> صيفط فواتساب</a>
           <button class="btn copy" type="button" data-target="msg-4">انسخ الرسالة</button>
+          <button class="btn mark" type="button" aria-pressed="false">✓ تصيفطات</button>
         </div>
       </li>
-      <li class="card" id="p5">
+      <li class="card" id="p5" data-id="p5">
         <div class="chead">
           <span class="num">5</span>
           <div>
-            <h3>Khmissa Beauté (KHMISSA)</h3>
+            <h3>Khmissa Beauté (KHMISSA) <span class="sentmark" aria-hidden="true">✓ تصيفطات</span></h3>
             <p class="meta">صالون · زنقة الميموزا<span class="tag call">اتصال</span></p>
           </div>
         </div>
@@ -195,13 +223,14 @@ footer p{margin:0 0 8px}
         <div class="actions">
           <a class="btn call" href="tel:+212522397667"><span class="ic">☎</span> اتصل: <span class="num-ltr">05 22 39 76 67</span></a>
           <button class="btn copy" type="button" data-target="msg-5">انسخ الرسالة</button>
+          <button class="btn mark" type="button" aria-pressed="false">✓ تصيفطات</button>
         </div>
       </li>
-      <li class="card" id="p6">
+      <li class="card" id="p6" data-id="p6">
         <div class="chead">
           <span class="num">6</span>
           <div>
-            <h3>Monalisa Beauté (3 فروع)</h3>
+            <h3>Monalisa Beauté (3 فروع) <span class="sentmark" aria-hidden="true">✓ تصيفطات</span></h3>
             <p class="meta">صالون · 2 مارس، تاشفين، القدس<span class="tag call">اتصال</span></p>
           </div>
         </div>
@@ -213,13 +242,14 @@ footer p{margin:0 0 8px}
         <div class="actions">
           <a class="btn call" href="tel:+212522628294"><span class="ic">☎</span> اتصل: <span class="num-ltr">05 22 62 82 94</span></a>
           <button class="btn copy" type="button" data-target="msg-6">انسخ الرسالة</button>
+          <button class="btn mark" type="button" aria-pressed="false">✓ تصيفطات</button>
         </div>
       </li>
-      <li class="card" id="p7">
+      <li class="card" id="p7" data-id="p7">
         <div class="chead">
           <span class="num">7</span>
           <div>
-            <h3>Clinique Dentaire Ghandi</h3>
+            <h3>Clinique Dentaire Ghandi <span class="sentmark" aria-hidden="true">✓ تصيفطات</span></h3>
             <p class="meta">عيادة أسنان · شارع غاندي<span class="tag call">اتصال</span></p>
           </div>
         </div>
@@ -231,13 +261,14 @@ footer p{margin:0 0 8px}
         <div class="actions">
           <a class="btn call" href="tel:+212522983333"><span class="ic">☎</span> اتصل: <span class="num-ltr">05 22 98 33 33</span></a>
           <button class="btn copy" type="button" data-target="msg-7">انسخ الرسالة</button>
+          <button class="btn mark" type="button" aria-pressed="false">✓ تصيفطات</button>
         </div>
       </li>
-      <li class="card" id="p8">
+      <li class="card" id="p8" data-id="p8">
         <div class="chead">
           <span class="num">8</span>
           <div>
-            <h3>Chbani Dental Clinic</h3>
+            <h3>Chbani Dental Clinic <span class="sentmark" aria-hidden="true">✓ تصيفطات</span></h3>
             <p class="meta">عيادة أسنان · شارع عبد المومن<span class="tag call">اتصال</span></p>
           </div>
         </div>
@@ -249,13 +280,14 @@ footer p{margin:0 0 8px}
         <div class="actions">
           <a class="btn call" href="tel:+212522864284"><span class="ic">☎</span> اتصل: <span class="num-ltr">05 22 86 42 84</span></a>
           <button class="btn copy" type="button" data-target="msg-8">انسخ الرسالة</button>
+          <button class="btn mark" type="button" aria-pressed="false">✓ تصيفطات</button>
         </div>
       </li>
-      <li class="card" id="p9">
+      <li class="card" id="p9" data-id="p9">
         <div class="chead">
           <span class="num">9</span>
           <div>
-            <h3>Centre Dentaire 10 Mars</h3>
+            <h3>Centre Dentaire 10 Mars <span class="sentmark" aria-hidden="true">✓ تصيفطات</span></h3>
             <p class="meta">عيادة أسنان · سيدي عثمان<span class="tag call">اتصال</span></p>
           </div>
         </div>
@@ -267,13 +299,14 @@ footer p{margin:0 0 8px}
         <div class="actions">
           <a class="btn call" href="tel:+212522579243"><span class="ic">☎</span> اتصل: <span class="num-ltr">05 22 57 92 43</span></a>
           <button class="btn copy" type="button" data-target="msg-9">انسخ الرسالة</button>
+          <button class="btn mark" type="button" aria-pressed="false">✓ تصيفطات</button>
         </div>
       </li>
-      <li class="card" id="p10">
+      <li class="card" id="p10" data-id="p10">
         <div class="chead">
           <span class="num">10</span>
           <div>
-            <h3>Fitness Goals</h3>
+            <h3>Fitness Goals <span class="sentmark" aria-hidden="true">✓ تصيفطات</span></h3>
             <p class="meta">قاعة رياضة · عين الشق<span class="tag call">اتصال</span></p>
           </div>
         </div>
@@ -285,6 +318,7 @@ footer p{margin:0 0 8px}
         <div class="actions">
           <a class="btn call" href="tel:+212522873909"><span class="ic">☎</span> اتصل: <span class="num-ltr">05 22 87 39 09</span></a>
           <button class="btn copy" type="button" data-target="msg-10">انسخ الرسالة</button>
+          <button class="btn mark" type="button" aria-pressed="false">✓ تصيفطات</button>
         </div>
       </li>
   </ol>
@@ -296,6 +330,8 @@ footer p{margin:0 0 8px}
 </div>
 <script>
 (function(){
+  var KEY = 'casa-offers-sent-v1';
+
   function flash(btn){
     var old = btn.getAttribute('data-label') || btn.textContent;
     btn.setAttribute('data-label', old);
@@ -314,23 +350,103 @@ footer p{margin:0 0 8px}
     try { ok = document.execCommand('copy'); } catch(e){ ok=false; }
     document.body.removeChild(ta);
     if(ok){ flash(btn); return; }
-    var r=document.createRange(); r.selectNodeContents(document.getElementById(btn.getAttribute('data-target')));
+    var box = document.getElementById(btn.getAttribute('data-target'));
+    if(!box) return;
+    var r=document.createRange(); r.selectNodeContents(box);
     var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
     btn.classList.add('done'); btn.textContent='تحددات · دوس انسخ';
     setTimeout(function(){ btn.classList.remove('done'); btn.textContent=btn.getAttribute('data-label')||'انسخ الرسالة'; }, 2600);
   }
+
+  /* --- sent tracking --- */
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch(e){ return []; }
+  }
+  function save(arr){
+    try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch(e){}
+  }
+  var sent = {};
+  load().forEach(function(id){ sent[id] = true; });
+
+  var cards = [].slice.call(document.querySelectorAll('.card'));
+  var countEl = document.getElementById('count-n');
+  var resetBtn = document.getElementById('reset');
+  var total = cards.length;
+
+  function render(){
+    var n = 0;
+    cards.forEach(function(card){
+      var id = card.getAttribute('data-id');
+      var on = !!sent[id];
+      card.classList.toggle('sent', on);
+      var b = card.querySelector('.mark');
+      if(b){
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.textContent = on ? '↩ رجّعها' : '✓ تصيفطات';
+      }
+      if(on) n++;
+    });
+    if(countEl) countEl.textContent = n;
+  }
+
+  function persist(){
+    var ids = Object.keys(sent).filter(function(k){ return sent[k]; });
+    save(ids);
+  }
+
   document.addEventListener('click', function(ev){
-    var btn = ev.target.closest('.copy');
-    if(!btn) return;
-    var box = document.getElementById(btn.getAttribute('data-target'));
-    if(!box) return;
-    var text = box.textContent;
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){ flash(btn); }, function(){ fallback(text, btn); });
-    } else {
-      fallback(text, btn);
+    var mark = ev.target.closest('.mark');
+    if(mark){
+      var card = mark.closest('.card');
+      var id = card && card.getAttribute('data-id');
+      if(!id) return;
+      if(sent[id]){ delete sent[id]; } else { sent[id] = true; }
+      persist();
+      render();
+      return;
+    }
+
+    var copyBtn = ev.target.closest('.copy');
+    if(copyBtn){
+      var box = document.getElementById(copyBtn.getAttribute('data-target'));
+      if(!box) return;
+      var text = box.textContent;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ flash(copyBtn); }, function(){ fallback(text, copyBtn); });
+      } else {
+        fallback(text, copyBtn);
+      }
     }
   });
+
+  /* --- reset, two taps --- */
+  var armed = null;
+  if(resetBtn){
+    resetBtn.addEventListener('click', function(){
+      if(!armed){
+        resetBtn.classList.add('armed');
+        resetBtn.textContent = 'متأكد؟ دوس تاني';
+        armed = setTimeout(function(){
+          armed = null;
+          resetBtn.classList.remove('armed');
+          resetBtn.textContent = 'ريسيت';
+        }, 4000);
+        return;
+      }
+      clearTimeout(armed); armed = null;
+      resetBtn.classList.remove('armed');
+      resetBtn.textContent = 'ريسيت';
+      sent = {};
+      persist();
+      render();
+    });
+  }
+
+  render();
 })();
 </script>
 </body>
